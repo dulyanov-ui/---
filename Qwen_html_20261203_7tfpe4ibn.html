@@ -1,0 +1,1636 @@
+<!--
+  ABIROY · Predictive Reliability & Readiness Suite — демо-контур для СГК
+  v2.0-sgk · приведено к брендбуку ABIROY 2026 v06 (04.02.2026)
+  Основание: протокол PR-SGK-261015 от 15.10.2026.
+  Сохраните как abiroy_demo_sgk-v2.html.
+  Рядом с файлом положите готовый логотип: logotypes-ABIROY.png (или abiroy-logo.png).
+  Шрифт: Nunito Sans (установлен в ОС) или /fonts/NunitoSans-*.woff2. Внешних запросов нет.
+  Все данные обезличены и смоделированы; не являются данными СГК.
+-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABIROY · Цифровой контур надёжности — СГК (демо)</title>
+<style>
+@font-face{font-family:'Nunito Sans';font-weight:400;font-style:normal;font-display:swap;src:local('Nunito Sans Regular'),local('NunitoSans-Regular'),url('fonts/NunitoSans-Regular.woff2') format('woff2')}
+@font-face{font-family:'Nunito Sans';font-weight:700;font-style:normal;font-display:swap;src:local('Nunito Sans Bold'),local('NunitoSans-Bold'),url('fonts/NunitoSans-Bold.woff2') format('woff2')}
+@font-face{font-family:'Nunito Sans';font-weight:800;font-style:normal;font-display:swap;src:local('Nunito Sans ExtraBold'),local('NunitoSans-ExtraBold'),url('fonts/NunitoSans-ExtraBold.woff2') format('woff2')}
+:root{
+  --red:#C12828; --black:#000000; --graphite:#5A5A5A; --grey:#A5A5A5;
+  --lg1:#CCCCCC; --lg2:#E6E6E6; --white:#FFFFFF;
+  --sans:'Nunito Sans','Segoe UI',system-ui,Roboto,sans-serif;
+  --rad:8px; --headH:104px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--sans);font-size:14px;line-height:1.45;overflow-x:hidden}
+::selection{background:var(--red);color:var(--white)}
+:focus-visible{outline:2px solid var(--black);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+/* scrollbar */
+*{scrollbar-width:thin;scrollbar-color:var(--grey) var(--lg2)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--lg2)}
+::-webkit-scrollbar-thumb{background:var(--grey);border-radius:6px;border:2px solid var(--lg2)}
+::-webkit-scrollbar-thumb:hover{background:var(--graphite)}
+::-webkit-scrollbar-corner{background:var(--lg2)}
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--white);border-bottom:1px solid var(--lg1)}
+.hrow{display:flex;align-items:center;gap:14px;padding:12px 22px;flex-wrap:wrap}
+.logowrap{display:inline-flex;align-items:center;flex:none}
+.logowrap img{height:26px;width:auto;display:block}
+.logo-fb{display:none;font-weight:800;font-size:22px;letter-spacing:.05em;color:var(--red);line-height:1}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand .sub{font-size:10.5px;color:var(--graphite);line-height:1.25;border-left:1px solid var(--lg1);padding-left:12px}
+.brand .sub b{color:var(--red);font-weight:800}
+.station{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--lg1);border-radius:99px;font-size:12px;color:var(--graphite);white-space:nowrap}
+.station .dot{width:7px;height:7px;border-radius:50%;background:var(--black)}
+.badge-demo{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--graphite);border:1px dashed var(--grey);padding:4px 9px;border-radius:6px;white-space:nowrap}
+.hsp{flex:1}
+.hkpi{display:flex;gap:8px;flex-wrap:wrap}
+.hk{display:flex;flex-direction:column;gap:1px;padding:5px 12px;border:1px solid var(--lg1);border-radius:8px;background:var(--white);cursor:pointer;transition:border-color .15s;min-width:96px}
+.hk:hover{border-color:var(--graphite)}
+.hk .l{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);font-weight:700}
+.hk .v{font-size:15px;font-weight:800}
+.hk .v.bad{color:var(--red)}
+.hact{display:flex;gap:8px;align-items:center;position:relative}
+nav{display:flex;gap:2px;padding:0 16px;overflow-x:auto;border-top:1px solid var(--lg2)}
+nav button{appearance:none;background:none;border:none;color:var(--graphite);font-family:var(--sans);font-size:13px;font-weight:700;padding:11px 14px 12px;cursor:pointer;position:relative;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:color .15s}
+nav button svg{width:15px;height:15px}
+nav button:hover{color:var(--black)}
+nav button.on{color:var(--red)}
+nav button.on::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:3px;background:var(--red)}
+nav .nbadge{font-size:10px;font-weight:800;background:var(--black);color:var(--white);border-radius:99px;padding:1px 6px;min-width:18px;text-align:center}
+nav .nbadge.v{background:var(--red)}
+/* buttons / forms */
+.btn{appearance:none;border:1px solid var(--lg1);background:var(--white);color:var(--black);font-family:var(--sans);font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s;white-space:nowrap}
+.btn svg{width:14px;height:14px}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--white)}
+.btn.pri:hover{background:var(--black);border-color:var(--black);color:var(--white)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:11.5px;border-radius:6px}
+.btn.ic{padding:8px;border-radius:7px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.danger:hover{border-color:var(--red);color:var(--red);background:var(--lg2)}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--white);border:1px solid var(--lg1);color:var(--black);font-family:var(--sans);font-size:12.5px;padding:8px 10px;border-radius:7px;transition:border-color .15s;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--black);outline:none}
+select{cursor:pointer}
+.inp-search{position:relative}
+.inp-search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--grey);pointer-events:none}
+.inp-search input{padding-left:30px;width:190px}
+label.fl{display:flex;flex-direction:column;gap:5px;font-size:10.5px;color:var(--graphite);font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--p,50%),var(--lg2) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--white);border:3px solid var(--red);margin-top:-5px}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--lg2)}
+input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:var(--red)}
+input[type=range]::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--white);border:3px solid var(--red)}
+.sw{position:relative;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.sw .tr{width:38px;height:21px;border-radius:99px;background:var(--lg2);border:1px solid var(--lg1);transition:.15s;position:relative}
+.sw .tr::after{content:'';position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--grey);transition:.15s}
+.sw input:checked+.tr{background:var(--red);border-color:var(--red)}
+.sw input:checked+.tr::after{left:19px;background:var(--white)}
+.sw input:focus-visible+.tr{outline:2px solid var(--black);outline-offset:2px}
+.cb{appearance:none;width:16px;height:16px;border:1.5px solid var(--grey);border-radius:4px;background:var(--white);cursor:pointer;position:relative;flex:none;transition:.15s}
+.cb:checked{background:var(--red);border-color:var(--red)}
+.cb:checked::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(42deg)}
+/* layout */
+.shell{display:grid;grid-template-columns:302px minmax(0,1fr);gap:18px;padding:18px 22px 30px;max-width:1720px;margin:0 auto}
+aside#rail{position:sticky;top:calc(var(--headH) + 14px);align-self:start;max-height:calc(100vh - var(--headH) - 28px);overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+main{min-width:0}
+.panel{display:none}
+.panel.on{display:block;animation:panelIn .3s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* cards */
+.card{background:var(--white);border:1px solid var(--lg1);border-radius:var(--rad);padding:16px;position:relative}
+.kick{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.kick::before{content:'';width:16px;height:2px;background:var(--red)}
+.kick.k{color:var(--graphite)}.kick.k::before{background:var(--graphite)}
+h2.pt{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.psub{color:var(--graphite);font-size:13px;max-width:880px;margin-bottom:16px}
+h3.ct{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h3.ct svg{width:16px;height:16px;color:var(--red)}
+.mut{color:var(--grey);font-size:11.5px}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.03em;white-space:nowrap;border:1px solid var(--lg1);background:var(--white);color:var(--graphite)}
+.chip.bad{background:var(--red);border-color:var(--red);color:var(--white)}
+.chip.warn{border-color:var(--red);color:var(--red)}
+.chip.ok{border-color:var(--graphite);color:var(--black)}
+.chip.info{background:var(--lg2);border-color:var(--lg2);color:var(--graphite)}
+.chip.mut{background:var(--lg2);border-color:var(--lg2);color:var(--graphite)}
+.dotk{width:8px;height:8px;border-radius:50%;flex:none;background:var(--black)}
+/* rail */
+.rcard{background:var(--white);border:1px solid var(--lg1);border-radius:var(--rad);padding:14px}
+.rcard h4{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--graphite);margin-bottom:12px;display:flex;align-items:center;gap:7px;font-weight:800}
+.rcard h4 svg{width:14px;height:14px;color:var(--red)}
+.ctl{margin-bottom:13px}
+.ctl:last-child{margin-bottom:2px}
+.ctl .cl{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--graphite);margin-bottom:3px;font-weight:700}
+.ctl .cl b{font-size:12.5px;color:var(--black);font-weight:800}
+.ctl .cl b.hot{color:var(--red)}
+.ctl select{width:100%}
+.ctl-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--graphite);font-weight:700}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:6px 0;border-bottom:1px dashed var(--lg2)}
+.ro:last-child{border:none}
+.ro span{color:var(--grey)}
+.ro b{color:var(--black);font-weight:800;text-align:right}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbtns .btn{justify-content:center}
+.rbtns .wide{grid-column:1/-1}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{padding:16px 18px;border-left:3px solid var(--graphite)}
+.kpi .kl{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--grey);font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.kpi .kl svg{width:14px;height:14px}
+.kpi .kv{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.kpi .kv small{font-size:16px;color:var(--graphite);font-weight:700}
+.kpi .ks{font-size:11.5px;color:var(--graphite);margin-top:7px}
+.kpi.k-red{border-left-color:var(--red)}.kpi.k-red .kv{color:var(--red)}
+.kpi.k-black{border-left-color:var(--black)}
+.delta{font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:middle;background:var(--lg2);color:var(--black)}
+/* concept trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.concept{padding:15px 16px;cursor:pointer;transition:.15s;border-top:3px solid var(--graphite)}
+.concept.c1{border-top-color:var(--red)}
+.concept.c2{border-top-color:var(--black)}
+.concept.c3{border-top-color:var(--grey)}
+.concept:hover{border-color:var(--graphite);border-top-width:3px}
+.concept.c1:hover{border-top-color:var(--red)}
+.concept .cno{font-size:10px;font-weight:800;color:var(--grey);letter-spacing:.14em}
+.concept h4{font-size:14.5px;font-weight:800;margin:5px 0 6px}
+.concept p{font-size:12px;color:var(--graphite)}
+.concept .cgo{margin-top:9px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:5px;color:var(--red)}
+/* grids */
+.g2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px}
+.g2e{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{margin-bottom:14px}
+/* tables */
+.tscroll{overflow-x:auto;border-radius:7px;border:1px solid var(--lg1)}
+table.tb{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+.tb th{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--graphite);text-align:left;padding:9px 12px;background:var(--lg2);border-bottom:1px solid var(--lg1);white-space:nowrap;font-weight:800}
+.tb td{padding:9px 12px;border-bottom:1px solid var(--lg2);vertical-align:middle}
+.tb tr:last-child td{border-bottom:none}
+.tb tbody tr{transition:background .12s}
+.tb tbody tr:hover{background:var(--lg2)}
+.tb tr.click{cursor:pointer}
+.tb .num{font-size:12px;font-weight:700}
+.tb select{padding:4px 7px;font-size:11.5px;border-radius:6px}
+.tb tr.drop-hint td{border-top:2px solid var(--red)}
+.drag-h{cursor:grab;color:var(--grey);display:inline-flex;padding:2px}
+.drag-h:active{cursor:grabbing}
+.drag-h.off{opacity:.3;cursor:not-allowed}
+.drag-h svg{width:14px;height:14px}
+/* bars */
+.hibar{width:86px;height:7px;border-radius:4px;background:var(--lg2);overflow:hidden}
+.hibar i{display:block;height:100%;background:var(--black);transition:width .5s ease}
+.hibar i.low{background:var(--red)}
+.hiwrap{display:flex;align-items:center;gap:8px}
+.hiwrap .num{width:38px;text-align:right;font-weight:800}
+.brow{display:grid;grid-template-columns:180px minmax(0,1fr) 52px;gap:10px;align-items:center;margin-bottom:9px;font-size:12px}
+.brow .bl{color:var(--graphite);display:flex;align-items:center;gap:7px;font-weight:700}
+.btrack{height:9px;background:var(--lg2);border-radius:5px;overflow:hidden;display:flex}
+.btrack i{display:block;height:100%;background:var(--black);transition:width .5s ease}
+.btrack i.red{background:var(--red)}
+.btrack .gap{display:block;height:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 7L7 -1M-1 1L1 -1M5 7L7 5' stroke='%23C12828' stroke-width='1.4'/%3E%3C/svg%3E")}
+.brow .bv{font-size:12px;text-align:right;font-weight:800}
+.swatch{width:12px;height:12px;flex:none;border:1px solid var(--lg1)}
+/* toolbar */
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar .sp{flex:1}
+.fchip{appearance:none;border:1px solid var(--lg1);background:var(--white);color:var(--graphite);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer;transition:.15s;display:inline-flex;gap:6px;align-items:center;font-family:var(--sans)}
+.fchip:hover{color:var(--red);border-color:var(--red)}
+.fchip.on{background:var(--red);color:var(--white);border-color:var(--red)}
+.fchip .x{opacity:.8;font-weight:800}
+/* passport */
+.passgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+.ulist{display:flex;flex-direction:column;gap:9px;max-height:760px;overflow-y:auto;padding-right:4px}
+.ucard{background:var(--white);border:1px solid var(--lg1);border-radius:8px;padding:11px 13px;cursor:pointer;transition:.15s}
+.ucard:hover{border-color:var(--graphite)}
+.ucard.on{border-color:var(--red);border-left-width:4px}
+.ucard .un{font-weight:800;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ucard .um{font-size:11px;color:var(--grey);margin:2px 0 7px}
+.ucard .ur{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.phead .pi{flex:1;min-width:220px}
+.phead h3{font-size:20px;font-weight:800}
+.phead .pm{color:var(--graphite);font-size:12.5px;margin-top:2px}
+.pstats{display:flex;gap:10px;flex-wrap:wrap}
+.pstat{background:var(--lg2);border-radius:8px;padding:9px 14px;min-width:96px}
+.pstat .l{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--graphite);font-weight:800}
+.pstat .v{font-size:19px;font-weight:800;margin-top:2px}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.idcell{background:var(--white);border:1px solid var(--lg2);border-radius:7px;padding:8px 11px}
+.idcell .l{font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--grey);font-weight:800}
+.idcell .v{font-size:12.5px;font-weight:700;margin-top:2px}
+.spec-t{width:100%;border-collapse:collapse;font-size:12px}
+.spec-t td{padding:6px 8px;border-bottom:1px dashed var(--lg2)}
+.spec-t td:first-child{color:var(--graphite);width:55%}
+.spec-t td:last-child{text-align:right;font-weight:700}
+.spec-t tr:last-child td{border:none}
+.tl{position:relative;padding-left:20px}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--lg1)}
+.tl .ti{position:relative;padding:0 0 12px 8px}
+.tl .ti::before{content:'';position:absolute;left:-19px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--white);border:2px solid var(--red)}
+.tl .ti:last-child{padding-bottom:0}
+.tl .td{font-size:10.5px;color:var(--grey);font-weight:700}
+.tl .tt{font-size:12.5px;font-weight:800}
+.tl .tx{font-size:11.5px;color:var(--graphite)}
+.doc{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid var(--lg2);border-radius:7px;margin-bottom:7px;font-size:12px}
+.doc svg{width:15px;height:15px;color:var(--grey);flex:none}
+.doc .dn{flex:1}
+.nsigrid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.nsi-issue{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px solid var(--lg2);border-radius:7px;margin-bottom:7px;font-size:11.5px;flex-wrap:wrap}
+.nsi-issue .from{color:var(--red);font-weight:700;font-size:11px}
+.nsi-issue .arr{color:var(--grey)}
+.nsi-issue .to{color:var(--black);font-weight:800;font-size:11px}
+.nsi-issue.resolved{opacity:.55}
+.nsi-issue.resolved .from{text-decoration:line-through;color:var(--grey)}
+.spark{display:block}
+/* charts */
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--graphite);margin-bottom:8px;font-weight:700}
+.legend .li{display:flex;align-items:center;gap:6px}
+.legend .ln{width:18px;height:3px}
+.legend .ln.dash{background:repeating-linear-gradient(90deg,var(--black) 0 4px,transparent 4px 7px)}
+#tip{position:fixed;z-index:90;pointer-events:none;background:var(--white);border:1px solid var(--graphite);border-radius:8px;padding:9px 12px;font-size:11.5px;display:none;max-width:250px}
+#tip .tt{color:var(--grey);font-size:10px;font-weight:800;margin-bottom:4px}
+#tip .tr{display:flex;justify-content:space-between;gap:14px}
+#tip .tr b{font-weight:800}
+.cal{display:flex;flex-wrap:wrap;gap:4px}
+.cal .cd{width:17px;height:17px;border-radius:4px;background:var(--white);border:1px solid var(--lg1);position:relative;transition:transform .12s}
+.cal .cd:hover{transform:scale(1.3);z-index:2}
+.cal .cd.w{background:var(--lg1);border-color:var(--lg1)}
+.cal .cd.b{background:var(--red);border-color:var(--red)}
+.cal .cd.target{outline:2px solid var(--black);outline-offset:1px}
+.cal .cd .pp{position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--black);border:1px solid var(--white)}
+.gauge{display:flex;flex-direction:column;align-items:center}
+.gauge svg{width:170px;height:104px;overflow:visible}
+.gauge .gl{font-size:10.5px;color:var(--grey);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;font-weight:800}
+.garc{transition:stroke-dasharray .6s ease,stroke .3s}
+/* alarms */
+.alarm{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--lg2);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:.12s}
+.alarm:hover{border-color:var(--graphite)}
+.alarm .ad{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}
+.alarm.bad .ad{background:var(--red);animation:pulse 1.8s infinite}
+.alarm.warn .ad{background:var(--white);border:2px solid var(--red)}
+.alarm.info .ad{background:var(--grey)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.alarm .at{flex:1;font-size:12px}
+.alarm .at b{display:block;font-size:12.5px}
+.alarm .at span{color:var(--grey);font-size:11px}
+.alarm .ago{color:var(--grey);font-size:14px;margin-top:2px}
+/* RCA */
+.inc{margin-bottom:16px;border-left:3px solid var(--red)}
+.inc-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.inc-head .ih{flex:1;min-width:230px}
+.inc-head h4{font-size:15.5px;font-weight:800}
+.inc-head .im{font-size:11.5px;color:var(--grey);margin-top:2px;font-weight:700}
+.sym{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.sym .s{font-size:11px;background:var(--lg2);border-radius:6px;padding:5px 9px;display:flex;gap:7px;align-items:center}
+.sym .s .st{color:var(--red);font-size:10px;font-weight:800}
+.console{background:var(--black);border-radius:8px;padding:11px 13px;font-size:11px;color:var(--lg2);margin:10px 0;max-height:190px;overflow-y:auto;font-weight:700}
+.console .cl{padding:2px 0;display:flex;gap:9px}
+.console .cl .ct{color:var(--grey);flex:none}
+.console .cl.done{color:var(--lg1)}
+.console .cl.act{color:var(--white)}
+.console .cursor{display:inline-block;width:7px;height:12px;background:var(--red);animation:pulse 1s infinite;vertical-align:middle}
+.prog{height:5px;background:var(--lg2);border-radius:3px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--red);transition:width .4s}
+.hyp{border:1px solid var(--lg1);border-radius:8px;padding:13px 15px;margin-bottom:10px;transition:.15s}
+.hyp.ok{border-color:var(--red);border-left-width:4px}
+.hyp.off{opacity:.5}
+.hyp .hh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hyp .rank{font-size:11px;color:var(--grey);width:22px;font-weight:800}
+.hyp .hc{flex:1;font-weight:800;font-size:13.5px;min-width:180px}
+.hyp .conf{font-weight:800;font-size:15px}
+.confbar{height:5px;background:var(--lg2);border-radius:3px;margin:8px 0;overflow:hidden}
+.confbar i{display:block;height:100%;background:var(--black);transition:width .5s}
+.hyp.ok .confbar i{background:var(--red)}
+.ev{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.ev .e{font-size:10.5px;background:var(--lg2);color:var(--graphite);padding:3px 8px;border-radius:6px;font-weight:700}
+details.why{margin:7px 0}
+details.why summary{cursor:pointer;font-size:11.5px;font-weight:800;color:var(--red);list-style:none;display:flex;align-items:center;gap:6px}
+details.why summary::before{content:'▸';transition:.15s}
+details.why[open] summary::before{transform:rotate(90deg)}
+.why-chain{margin:8px 0 4px;padding-left:4px}
+.why-chain .w{display:flex;gap:9px;font-size:12px;padding:4px 0;align-items:baseline}
+.why-chain .w .wn{color:var(--red);font-size:10.5px;flex:none;width:56px;font-weight:800}
+.checks{margin:7px 0;font-size:12px}
+.checks .ck{display:flex;gap:8px;padding:3px 0;color:var(--graphite)}
+.checks .ck::before{content:'▹';color:var(--red)}
+.hyp .act-line{font-size:12px;background:var(--lg2);border-left:3px solid var(--red);padding:7px 10px;border-radius:0 6px 6px 0;margin:8px 0}
+.hyp .hbtns{display:flex;gap:8px;margin-top:9px}
+/* readiness */
+.readygrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;align-items:start}
+.rblock{border:1px solid var(--lg1);border-radius:8px;margin-bottom:10px;overflow:hidden}
+.rblock .rbh{display:flex;align-items:center;gap:9px;padding:9px 13px;background:var(--lg2);font-size:12.5px;font-weight:800}
+.rblock .rbh .rw{margin-left:auto;font-size:10.5px;color:var(--graphite);font-weight:700}
+.ritem{display:flex;align-items:center;gap:11px;padding:9px 13px;border-top:1px solid var(--lg2);font-size:12.5px}
+.ritem .rt{flex:1}
+.ritem .crit{color:var(--red);font-size:10px;font-weight:800;letter-spacing:.06em}
+.ritem.done .rt{color:var(--graphite)}
+.blocker{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border:1px solid var(--red);border-radius:7px;margin-bottom:7px;font-size:12px}
+.blocker svg{width:14px;height:14px;color:var(--red);margin-top:2px;flex:none}
+.blocker.okb{border-color:var(--graphite)}
+.blocker.okb svg{color:var(--black)}
+/* contours */
+.contour{border:1px solid var(--lg1);border-radius:8px;padding:13px 15px}
+.contour.ca{border-left:3px solid var(--red)}
+.contour.cb{border-left:3px solid var(--black)}
+.measure{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px dashed var(--lg2);font-size:12.5px}
+.measure:last-child{border:none}
+.measure .mn{flex:1}
+.measure .mn span{display:block;font-size:11px;color:var(--grey)}
+.measure .eff{font-size:11.5px;color:var(--red);font-weight:800}
+.bulkbar{display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--lg2);border-left:3px solid var(--red);border-radius:7px;margin-bottom:10px;font-size:12.5px;animation:panelIn .25s both}
+/* menu / modal / toasts */
+.menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--white);border:1px solid var(--graphite);border-radius:8px;padding:6px;min-width:230px;display:none;z-index:70}
+.menu.on{display:block;animation:panelIn .18s both}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;color:var(--black);font-family:var(--sans);font-size:12.5px;font-weight:700;padding:9px 11px;border-radius:6px;cursor:pointer;text-align:left}
+.menu button:hover{background:var(--lg2)}
+.menu button svg{width:15px;height:15px;color:var(--red)}
+.menu .ms{font-size:10px;color:var(--grey);font-weight:400;display:block}
+#modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+#modal.on{display:flex}
+#modal .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#modalCard{position:relative;background:var(--white);border:1px solid var(--graphite);border-radius:10px;padding:20px;width:min(560px,100%);max-height:86vh;overflow-y:auto;animation:panelIn .25s both}
+#modalCard.wide{width:min(720px,100%)}
+#modalCard h3{font-size:17px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+#modalCard h3 svg{width:18px;height:18px;color:var(--red)}
+.mclose{position:absolute;right:14px;top:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.mx{border-collapse:collapse;width:100%;font-size:12px;font-weight:700}
+.mx th{padding:7px;color:var(--graphite);font-size:10.5px}
+.mx td{padding:9px 7px;text-align:center;border:1px solid var(--white)}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;flex-direction:column;gap:9px;max-width:min(380px,calc(100vw - 36px))}
+.toast{background:var(--white);border:1px solid var(--lg1);border-left:4px solid var(--black);border-radius:8px;padding:11px 14px;font-size:12.5px;display:flex;gap:10px;align-items:center;animation:toastIn .3s ease both;position:relative;overflow:hidden}
+@keyframes toastIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.toast.out{animation:toastOut .25s both}
+@keyframes toastOut{to{transform:translateX(30px);opacity:0}}
+.toast.warn,.toast.bad{border-left-color:var(--red)}
+.toast .tm{flex:1}
+.toast .tact{appearance:none;background:var(--white);border:1px solid var(--red);color:var(--red);font-weight:800;font-size:11.5px;padding:5px 11px;border-radius:6px;cursor:pointer;font-family:var(--sans)}
+.toast .tact:hover{background:var(--red);color:var(--white)}
+.toast .tbar{position:absolute;left:0;bottom:0;height:2px;background:var(--grey);animation:tbar linear both}
+@keyframes tbar{from{width:100%}to{width:0}}
+.rv{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--lg1);background:var(--lg2);padding:16px 22px 20px;font-size:11px;color:var(--graphite)}
+footer .fin{max-width:1720px;margin:0 auto}
+footer .frow{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--black)}
+#printRoot{display:none}
+@media print{
+  body>*:not(#printRoot){display:none!important}
+  #printRoot{display:block!important}
+  .pp-sheet{margin:0!important;max-width:none!important;border:none!important;padding:0!important}
+}
+@media (max-width:1280px){.kpis{grid-template-columns:repeat(2,1fr)}.trio{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media (max-width:1120px){
+  .shell{grid-template-columns:1fr}
+  aside#rail{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  aside#rail .rcard.span2{grid-column:1/-1}
+  .passgrid{grid-template-columns:1fr}
+  .ulist{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;padding-bottom:6px}
+  .ucard{min-width:230px}
+  .readygrid{grid-template-columns:1fr}
+  .g2e{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .hrow{padding:8px 12px;gap:8px}
+  .hkpi{width:100%;order:5}
+  .hk{flex:1;min-width:80px}
+  .shell{padding:12px}
+  aside#rail{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr;gap:9px}
+  .kpi .kv{font-size:26px}
+  h2.pt{font-size:20px}
+  .fgrid{grid-template-columns:1fr}
+  .nsigrid{grid-template-columns:1fr}
+  .brow{grid-template-columns:110px minmax(0,1fr) 46px}
+  .inp-search input{width:140px}
+  .brand .sub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="pat-solid" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#000"/></pattern>
+<pattern id="pat-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 6L6 -1M-1 1L1 -1M4 6L6 4" stroke="#000" stroke-width="1.2"/></pattern>
+<pattern id="pat-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#000"/></pattern>
+<pattern id="pat-cross" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6M3 0V6" stroke="#5A5A5A" stroke-width="1"/></pattern>
+<pattern id="pat-h" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5H5" stroke="#000" stroke-width="1.2"/></pattern>
+<pattern id="pat-v" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M2.5 0V5" stroke="#5A5A5A" stroke-width="1.2"/></pattern>
+</defs></svg>
+
+<header id="hdr">
+  <div class="hrow">
+    <div class="brand">
+      <span class="logowrap"><img src="logotypes-ABIROY.png" alt="ABIROY" onerror="this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='inline'};this.src='abiroy-logo.png'"><span class="logo-fb">ABIROY</span></span>
+      <div class="sub">Predictive Reliability &amp; Readiness Suite · <b>СГК</b><br>демонстрационный контур</div>
+    </div>
+    <div class="station"><span class="dot"></span>Красноярская ТЭЦ-1</div>
+    <div class="badge-demo">DEMO · ОБЕЗЛИЧЕННЫЕ ДАННЫЕ · OFFLINE</div>
+    <div class="hsp"></div>
+    <div class="hkpi">
+      <div class="hk" data-action="goto" data-tab="prog" title="К прогнозу"><span class="l">Крит. риск 14д</span><span class="v bad num" id="h-risk">—</span></div>
+      <div class="hk" data-action="goto" data-tab="ready" title="К готовности"><span class="l">Готовность ОЗП</span><span class="v num" id="h-ready">—</span></div>
+      <div class="hk" data-action="goto" data-tab="overview" title="К алармам"><span class="l">Алармы</span><span class="v num" id="h-alarm">—</span></div>
+      <div class="hk" data-action="goto" data-tab="toir" title="К МТО"><span class="l">Дефицит ЗИП</span><span class="v num" id="h-deficit">—</span></div>
+    </div>
+    <div class="hact">
+      <button class="btn pri sm" data-action="menu-export" id="exBtn">Экспорт ▾</button>
+      <button class="btn ic sm" data-action="print-report" title="Печать отчёта" id="printBtn"></button>
+      <div class="menu" id="exMenu">
+        <button data-action="export-json"><span class="mi"></span><span>Проект .JSON<span class="ms">Полное состояние демо для переноса</span></span></button>
+        <button data-action="export-csv"><span class="mi"></span><span>Сводная .CSV<span class="ms">Узлы: HI, RUL, риск, меры</span></span></button>
+        <button data-action="export-html"><span class="mi"></span><span>Отчёт .HTML<span class="ms">Executive summary для СГК</span></span></button>
+        <button data-action="import-json"><span class="mi"></span><span>Загрузить проект<span class="ms">Восстановить из .JSON</span></span></button>
+      </div>
+    </div>
+  </div>
+  <nav id="nav">
+    <button data-action="tab" data-tab="overview" class="on">Пульс станции <span class="nbadge" id="nb-alarm">0</span></button>
+    <button data-action="tab" data-tab="passport">Цифровой паспорт</button>
+    <button data-action="tab" data-tab="prog">Прогноз · RUL</button>
+    <button data-action="tab" data-tab="rca">RCA · Локальный ИИ <span class="nbadge v" id="nb-rca">3</span></button>
+    <button data-action="tab" data-tab="ready">Готовность к пуску</button>
+    <button data-action="tab" data-tab="toir">ТОиР · МТО <span class="nbadge" id="nb-def">0</span></button>
+    <button data-action="tab" data-tab="report">Отчёт · Шаги</button>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside id="rail">
+    <div class="rcard">
+      <h4 id="rail-ic-sliders">Параметры модели</h4>
+      <div class="ctl"><div class="cl"><span>Горизонт прогноза</span><b class="num" id="v-horizon">14 дн</b></div>
+        <input type="range" id="r-horizon" min="7" max="90" step="1" value="14" aria-label="Горизонт прогноза, дней"></div>
+      <div class="ctl"><div class="cl"><span>Интенсивность деградации λ</span><b class="num hot" id="v-deg">×1.00</b></div>
+        <input type="range" id="r-deg" min="0.5" max="2" step="0.05" value="1" aria-label="Множитель интенсивности деградации"></div>
+      <div class="ctl"><div class="cl"><span>Нагрузка оборудования</span><b class="num" id="v-load">94%</b></div>
+        <input type="range" id="r-load" min="60" max="110" step="1" value="94" aria-label="Нагрузка оборудования, процентов"></div>
+      <div class="ctl"><div class="cl"><span>Наружная температура</span><b class="num" id="v-amb">−24°C</b></div>
+        <input type="range" id="r-amb" min="-45" max="30" step="1" value="-24" aria-label="Наружная температура, градусов"></div>
+      <div class="ctl"><div class="cl"><span>Допуск данных для RCA</span><b class="num" id="v-dq">60%</b></div>
+        <input type="range" id="r-dq" min="40" max="90" step="1" value="60" aria-label="Порог допуска качества данных для RCA"></div>
+      <div class="ctl ctl-row"><span>Дисциплина ППР (план в срок)</span>
+        <label class="sw"><input type="checkbox" id="r-ppr" checked aria-label="Дисциплина ППР"><span class="tr"></span></label></div>
+      <div class="ctl"><div class="cl"><span>Restoration Factor (ремонт)</span></div>
+        <select id="r-restore" aria-label="Профиль Restoration Factor"><option value="cons">Консервативный ×0.8</option><option value="base" selected>Базовый ×1.0</option><option value="opt">Оптимистичный ×1.15</option></select></div>
+      <div class="ctl"><div class="cl"><span>Сценарий</span></div>
+        <select id="r-scenario" aria-label="Сценарий"><option value="winter" selected>ОЗП · штатный режим</option><option value="peak">Пик ОЗП · холода −38°C</option><option value="summer">Летняя ремонтная кампания</option><option value="custom">Свой сценарий</option></select></div>
+    </div>
+    <div class="rcard">
+      <h4 id="rail-ic-ro">Расчётные ориентиры</h4>
+      <div class="ro"><span>Целевая дата</span><b class="num" id="ro-date">—</b></div>
+      <div class="ro"><span>Теплопотребление</span><b class="num" id="ro-heat">—</b></div>
+      <div class="ro"><span>λ эфф. (активный узел)</span><b class="num" id="ro-lam">—</b></div>
+      <div class="ro"><span>RUL (активный узел)</span><b class="num" id="ro-rul">—</b></div>
+      <div class="ro"><span>Модель</span><b>Марков 5×5 · ISO 13374</b></div>
+      <div class="ro"><span>Демо-дата</span><b class="num">03.12.2026</b></div>
+    </div>
+    <div class="rcard span2">
+      <div class="rbtns">
+        <button class="btn sm" data-action="rail-random" id="b-random">Случайный сценарий</button>
+        <button class="btn sm danger" data-action="rail-reset" id="b-reset">Сброс</button>
+        <button class="btn sm wide" data-action="export-json" id="b-export">Выгрузить проект .JSON</button>
+      </div>
+      <p class="mut" style="margin-top:10px">Все параметры применяются к модели мгновенно. Контур локальный: данные не покидают браузер.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="panel on" id="p-overview"></section>
+    <section class="panel" id="p-passport"></section>
+    <section class="panel" id="p-prog"></section>
+    <section class="panel" id="p-rca"></section>
+    <section class="panel" id="p-ready"></section>
+    <section class="panel" id="p-toir"></section>
+    <section class="panel" id="p-report"></section>
+  </main>
+</div>
+
+<footer>
+  <div class="fin">
+    <div class="frow">
+      <b>ABIROY, Россия, г. Иннополис</b>
+      <span>Демонстрационная версия для СГК по протоколу PR-SGK-261015 от 15.10.2026.</span>
+      <span>Данные обезличены и смоделированы по компонентной аналогии; значения ЗИП, цен, сроков и стоимости простоя — демонстрационные допущения, <b>не являются данными СГК</b>.</span>
+    </div>
+    <div class="frow" style="margin-top:6px">
+      <span>ООО «АБИРОЙ» · 420500, РТ, Верхнеуслонский р-н, г. Иннополис, ул. Университетская, 7, офис 715 · info@abiroy.com · abiroy.com</span>
+    </div>
+    <div class="frow" style="margin-top:6px">
+      <span>ISO 13374 (aligned) · ISO 13381-1 · ISO 14224 · ISO 20816 · ISO 4406 · v2.0-sgk · оформление по брендбуку ABIROY 2026 v06</span>
+    </div>
+  </div>
+</footer>
+
+<div id="tip"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="scrim" data-action="modal-close"></div><div id="modalCard"></div></div>
+<div id="printRoot"></div>
+<input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+<noscript><div style="padding:30px;text-align:center">Для демонстрации необходим включённый JavaScript.</div></noscript>
+
+<script>
+'use strict';
+/* ================= UTILS ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NF=new Intl.NumberFormat('ru-RU');
+const rub=n=>NF.format(Math.round(n))+' ₽';
+const pct=n=>Math.round(n*100)+'%';
+const TODAY=new Date(2026,11,3);
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fd=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
+const fdf=d=>fd(d)+'.'+d.getFullYear();
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pDate=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const days=(a,b)=>Math.round((b-a)/864e5);
+const clone=o=>JSON.parse(JSON.stringify(o));
+function mulberry(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let __uid=0;const uid=()=>'u'+(++__uid);
+function download(name,content,mime){const b=new Blob([content],{type:mime||'text/plain;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const LOGO_HTML='<span class="logowrap"><img src="logotypes-ABIROY.png" alt="ABIROY" style="height:24px" onerror="this.onerror=function(){this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'};this.src=\'abiroy-logo.png\'"><span class="logo-fb" style="font-size:20px">ABIROY</span></span>';
+const IC={
+pulse:'M3 12h4l2-7 4 14 2-7h6',id:'M3 5h18v14H3zM7 9h4M7 13h4M15 9h3M15 13h3M7 17h10',
+trend:'M3 17l5-6 4 3 6-8 3 4M3 21h18',ai:'M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2M12 8a4 4 0 100 8 4 4 0 000-8z',
+shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-4.5',wrench:'M14 6a4 4 0 00-5.6 5.6L3 17l4 4 5.4-5.4A4 4 0 0018 10l-3-1-1-3z',
+box:'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',file:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6',
+dl:'M12 3v12M6 11l6 6 6-6M4 21h16',print:'M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6z',
+plus:'M12 5v14M5 12h14',trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4',
+x:'M6 6l12 12M18 6L6 18',play:'M7 4l13 8-13 8z',undo:'M4 10h11a5 5 0 010 10h-3M4 10l4-4M4 10l4 4',
+alert:'M12 3l10 18H2zM12 10v5M12 18v.5',flame:'M12 3c1 4-4 5-4 10a4 4 0 008 0c0-2-1-3-1-3s3 1 3 4a6 6 0 01-12 0C6 8 11 7 12 3z',
+snow:'M12 2v20M4 6l16 12M20 6L4 18',thermo:'M10 4a2 2 0 014 0v9a4 4 0 11-4 0z',
+zap:'M13 2L4 14h6l-1 8 9-12h-6z',drop:'M12 3s6 7 6 12a6 6 0 01-12 0c0-5 6-12 6-12z',wind:'M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h8a3 3 0 11-3 3',
+grip:'M9 5h.5M9 12h.5M9 19h.5M15 5h.5M15 12h.5M15 19h.5',check:'M4 12l5 5L20 6',chev:'M6 9l6 6 6-6',
+up:'M12 21V9M6 13l6-6 6 6M4 3h16',save:'M5 3h12l4 4v14H5zM8 3v6h8V3M8 21v-7h8v7',filter:'M3 5h18l-7 8v6l-4 2v-8z',
+arrow:'M4 12h16M14 6l6 6-6 6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 3',gauge:'M12 15l4-6M4 19a10 10 0 1116 0',
+gear:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1',
+eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 9a3 3 0 100 6 3 3 0 000-6z',book:'M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z'};
+function icon(n,s){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:'+(s||16)+'px;height:'+(s||16)+'px" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'}
+/* ================= SEED ================= */
+const RF={'ТО-1':.30,'ТО-2':.50,'ТР':.75,'КР':1.00};
+const RF_DOWN={'ТО-1':8,'ТО-2':16,'ТР':72,'КР':480};
+const RF_COST={'ТО-1':180000,'ТО-2':420000,'ТР':2600000,'КР':14500000};
+const RESTORE_MUL={cons:.8,base:1,opt:1.15};
+const HI_W=[1,.82,.6,.35,0];
+const READY_ITEMS=[
+{b:'mech',t:'Ротор / проточная часть собраны, формуляр закрыт',crit:true},
+{b:'mech',t:'Опоры и подшипники: протоколы измерений в норме'},
+{b:'mech',t:'Маслосистема промыта и опрессована'},
+{b:'thermo',t:'Гидроиспытания тракта проведены'},
+{b:'thermo',t:'Опоры и подвески паропроводов проверены'},
+{b:'asu',t:'ПАЗ: защиты и блокировки проверены в полном объёме',crit:true},
+{b:'asu',t:'Каналы вибрации, осевого сдвига, температуры исправны'},
+{b:'elec',t:'Генератор / электродвигатель: сопротивление изоляции в норме'},
+{b:'pers',t:'Оперативный персонал допущен приказом',crit:true},
+{b:'pers',t:'Наряды закрыты, ремонтная бригада выведена'},
+{b:'docs',t:'Акт готовности подписан главным инженером',crit:true},
+{b:'docs',t:'Уведомления СО ЕЭС / Ростехнадзор направлены'}];
+const READY_BLOCKS={mech:{n:'Механическая готовность',w:.24,pat:'pat-solid'},thermo:{n:'Тепломеханика · испытания',w:.18,pat:'pat-hatch'},asu:{n:'АСУ ТП и защиты',w:.20,pat:'pat-dots'},elec:{n:'Электротехника',w:.08,pat:'pat-cross'},pers:{n:'Персонал и допуски',w:.16,pat:'pat-h'},docs:{n:'Документация · надзор',w:.14,pat:'pat-v'}};
+function hist(base,spread,trend,seed){const r=mulberry(seed);const a=[];for(let i=0;i<14;i++){a.push(+(base+(r()-.5)*spread+trend*i).toFixed(2))}return a}
+function makeSeed(){
+ const U=[
+ {id:'ka7',name:'Котлоагрегат №7',model:'ТГМЕ-464',cls:'Котёл',year:1985,crit:1.5,baseDeg:.030,dist:[.05,.15,.45,.30,.05],dq:.72,nsi:.64,res:87,hours:292000,
+  specs:[['Паропроизводительность','500 т/ч'],['Давление свежего пара','140 кгс/см²'],['Температура пара','560 °C'],['Топливо','Уголь бурый (Березовский)'],['КПД брутто (паспорт)','90,5 %'],['Дата ввода','12.1985']],
+  sensors:[['VB-701','Вибрация опоры №2','мм/с',5.8,4.5,7.1,false,.09],['TE-702','Темп. уходящих газов','°C',168,150,175,false,1.6],['PR-703','Разрежение в топке','Па',-40,-45,-25,false,.9],['OX-704','O₂ уходящих газов','%',8.9,7.5,9.5,false,.12],['TE-705','Темп. подшипника мельницы','°C',74,70,85,false,.5]],
+  repairs:[['06.2024','ТР','Замена части экранных труб, ревизия горелок'],['09.2022','КР','Капитальный ремонт с заменой экономайзера'],['05.2021','ТО-2','Ревизия тягодутьевых трактов']],
+  docs:[['Паспорт котла (БКЗ)','ok'],['Формуляр наработки','ok'],['Акт последнего КР 2022','scan'],['Протокол гидроиспытаний 2026','scan'],['РЭ по режимным картам','missing']],
+  nsiIssues:[['КА ст.№7 / Котёл №7 / K-7','SGK.KRT1.BLR.007','Дубли наименования'],['кгс/см² ↔ МПа в разных формах','СИ: МПа (пересчёт)','Единицы измерения'],['ЗИП «плита броневая» без артикула','Привязка к каталогу МТО','Связь с МТО']],
+  measures:[{id:'ka7-m1',name:'Режимная наладка дутья/тяги',eff:.22,note:'Баланс O₂ и разрежения по режимной карте'},{id:'ka7-m2',name:'Смешение угля до паспортной зольности',eff:.28,note:'Шихтовка на складе, контроль зольности ≤16%'},{id:'ka7-m3',name:'Обдувка поверхностей нагрева вне графика',eff:.15,note:'Снижение шлакования экономайзера'}],
+  readySeed:[1,1,1,1,1,1,1,0,1,1,0,1]},
+ {id:'ka8',name:'Котлоагрегат №8',model:'БКЗ-420-140',cls:'Котёл',year:1992,crit:1.5,baseDeg:.022,dist:[.20,.35,.30,.12,.03],dq:.81,nsi:.78,res:74,hours:238000,
+  specs:[['Паропроизводительность','420 т/ч'],['Давление свежего пара','140 кгс/см²'],['Температура пара','560 °C'],['Топливо','Уголь бурый'],['КПД брутто (паспорт)','91,0 %'],['Дата ввода','09.1992']],
+  sensors:[['VB-801','Вибрация опоры №1','мм/с',3.4,4.5,7.1,false,.02],['TE-802','Темп. уходящих газов','°C',146,150,175,false,.2],['PR-803','Разрежение в топке','Па',-46,-45,-25,false,.2],['OX-804','O₂ уходящих газов','%',6.4,7.5,9.5,true,-.02]],
+  repairs:[['08.2025','ТР','Ревизия барабана, замена участка пароперегревателя'],['07.2023','ТО-2','Чистка поверхностей нагрева'],['06.2020','КР','Полный объём по регламенту']],
+  docs:[['Паспорт котла (БКЗ)','ok'],['Формуляр наработки','ok'],['Акт ТР 2025','ok'],['Протокол гидроиспытаний 2026','ok'],['РЭ по режимным картам','scan']],
+  nsiIssues:[['Котёл 8 / КА-8 / Б-420 №8','SGK.KRT1.BLR.008','Дубли наименования'],['Наработка в двух формах (ч / сут)','Единый счётчик часов','Наработка']],
+  measures:[{id:'ka8-m1',name:'Оптимизация присосов по тракту',eff:.18,note:'Уплотнение лючков и лазов'},{id:'ka8-m2',name:'Контроль качества угля на приёмке',eff:.2,note:'Отбор проб по ГОСТ, отказ от кондиций вне паспорта'},{id:'ka8-m3',name:'Внеочередная обдувка',eff:.12,note:'По факту перепада давления'}],
+  readySeed:[1,1,1,1,1,0,1,1,1,1,1,1]},
+ {id:'tg6',name:'Турбоагрегат ТГ-6',model:'Т-100-130',cls:'Турбина',year:1988,crit:1.6,baseDeg:.018,dist:[.30,.40,.22,.07,.01],dq:.86,nsi:.83,res:79,hours:264000,
+  specs:[['Тип','Теплофикационная Т-100-130'],['Электрическая мощность','100 МВт'],['Тепловая нагрузка','160 Гкал/ч'],['Свежий пар','130 кгс/см² / 555 °C'],['Частота вращения','3000 об/мин'],['Дата ввода','11.1988']],
+  sensors:[['VB-601','Вибрация опоры №3','мм/с',4.1,4.5,7.1,false,.05],['VC-602','Вакуум конденсатора','кПа',-84,-86,-82,false,.35],['TE-603','Темп. масла на сливе','°C',58,60,70,false,.3],['AX-604','Осевой сдвиг ротора','мм',0.28,0.4,0.55,false,.008],['TE-605','Темп. подшипника №4','°C',71,75,90,false,.4]],
+  repairs:[['12.2026','ТР','Текущий ремонт — в работе (готовность к пуску)'],['05.2023','КР','Замена лопаточного аппарата ЦВД'],['09.2021','ТО-2','Ревизия маслосистемы и регуляторов']],
+  docs:[['Паспорт турбины (ЛМЗ)','ok'],['Формуляр наработки','ok'],['Акт КР 2023','ok'],['Протокол проверки ПАЗ','missing'],['Ведомость центровки 2026','scan']],
+  nsiIssues:[['ТГ-6 / Турбина 6 / T-100 ст.6','SGK.KRT1.TRB.006','Дубли наименования'],['Вакуум: кПа ↔ мм рт.ст.','СИ: кПа (абс.)','Единицы измерения']],
+  measures:[{id:'tg6-m1',name:'Промывка трубок конденсатора',eff:.25,note:'Снижение недогрева, восстановление вакуума'},{id:'tg6-m2',name:'Уплотнение присосов ЦНД',eff:.2,note:'Проверка лабиринтов и сальников'},{id:'tg6-m3',name:'Замена масла по ISO 4406',eff:.15,note:'Текущий код 19/17/14 → целевой 17/15/12'}],
+  readySeed:[1,1,1,1,0,0,1,1,0,1,0,1]},
+ {id:'tg7',name:'Турбоагрегат ТГ-7',model:'Т-185/210-130',cls:'Турбина',year:1995,crit:1.6,baseDeg:.014,dist:[.55,.30,.12,.03,0],dq:.90,nsi:.88,res:66,hours:201000,
+  specs:[['Тип','Теплофикационная Т-185/210-130'],['Электрическая мощность','185 МВт'],['Тепловая нагрузка','210 Гкал/ч'],['Свежий пар','130 кгс/см² / 555 °C'],['Частота вращения','3000 об/мин'],['Дата ввода','06.1995']],
+  sensors:[['VB-701T','Вибрация опоры №2','мм/с',2.6,4.5,7.1,false,.01],['VC-702','Вакуум конденсатора','кПа',-89,-86,-82,false,0],['TE-703','Темп. масла на сливе','°C',52,60,70,false,.1],['AX-704','Осевой сдвиг ротора','мм',0.18,0.4,0.55,false,.002]],
+  repairs:[['07.2024','ТР','Ревизия стопорных и регулирующих клапанов'],['08.2020','КР','Капитальный ремонт по регламенту']],
+  docs:[['Паспорт турбины (ЛМЗ)','ok'],['Формуляр наработки','ok'],['Акт ТР 2024','ok'],['Протокол проверки ПАЗ','ok']],
+  nsiIssues:[['Осевой сдвиг: разные теги АСУ','Единый тег SGK.KRT1.TRB.007.AX','Теги АСУ ТП']],
+  measures:[{id:'tg7-m1',name:'Контроль вибрации по тренду',eff:.12,note:'Учащённый обход, ежесменный контроль'},{id:'tg7-m2',name:'Тонкая фильтрация масла',eff:.14,note:'Мобильная установка фильтрации'},{id:'tg7-m3',name:'Проверка центровки на горячую',eff:.1,note:'По результатам геодезии'}],
+  readySeed:[1,1,1,1,1,1,1,1,1,1,0,1]},
+ {id:'pe580',name:'Питательный насос ПЭ-580-1',model:'ПЭ-580-185',cls:'Насос',year:1990,crit:1.3,baseDeg:.048,dist:[.02,.08,.35,.40,.15],dq:.68,nsi:.52,res:91,hours:276000,
+  specs:[['Подача','580 м³/ч'],['Напор','185 кгс/см²'],['Температура питательной воды','160 °C'],['Привод','Электродвигатель 4000 кВт'],['Частота вращения','2980 об/мин'],['Дата ввода','03.1990']],
+  sensors:[['VB-501','Вибрация СКЗ','мм/с',7.1,4.5,7.1,false,.24],['CF-502','Crest Factor','—',7.2,4.5,6.5,false,.22],['KU-503','Kurtosis','—',6.4,4.0,6.0,false,.2],['PR-504','Давление на всасе','МПа',0.62,0.7,0.55,true,-.012],['TE-505','Темп. подшипника','°C',92,75,95,false,1.1],['AM-506','Ток двигателя','А',448,430,470,false,2.4]],
+  repairs:[['11.2026','ТО-2','Замена уплотнений, ревизия разгрузки'],['04.2024','ТР','Замена проточной части (демо-аналог)'],['08.2021','КР','Полная переборка, балансировка ротора']],
+  docs:[['Паспорт насоса','scan'],['Формуляр наработки','ok'],['Акт ТО-2 11.2026','scan'],['Протокол балансировки 2021','missing'],['Карта смазки','missing']],
+  nsiIssues:[['ПЭ-580-1 / Пит. насос 1 / PN-580','SGK.KRT1.PMP.580.01','Дубли наименования'],['Подшипник «320» без стандарта','22320 CC/W33 (ISO)','Каталог ЗИП'],['Вибрация: СКЗ ↔ пик в отчётах','СИ: мм/с СКЗ (ISO 20816)','Единицы измерения']],
+  measures:[{id:'pe-m1',name:'Восстановить подпор деаэратора',eff:.32,note:'Уровень и давление Д-7, ревизия ПК-4'},{id:'pe-m2',name:'Снизить нагрузку до 85%',eff:.22,note:'Перевод части подачи на ПЭ-580-2'},{id:'pe-m3',name:'Замена масла + фильтрация',eff:.15,note:'ISO 4406 → 17/15/12, феррография'}],
+  readySeed:[1,0,1,0,1,0,1,1,0,1,0,0]},
+ {id:'ds7',name:'Дымосос ДС-7',model:'ДОД-31,5',cls:'Тягодутье',year:1987,crit:1.1,baseDeg:.036,dist:[.08,.20,.40,.25,.07],dq:.63,nsi:.47,res:88,hours:287000,
+  specs:[['Производительность','560 тыс. м³/ч'],['Полное давление','4,4 кПа'],['Температура среды','160 °C'],['Привод','Асинхронный 1250 кВт'],['Дата ввода','12.1987']],
+  sensors:[['VB-511','Вибрация опоры','мм/с',6.3,4.5,7.1,false,.14],['TE-512','Темп. подшипника','°C',81,75,95,false,.7],['AM-513','Ток двигателя','А',152,160,175,false,.6]],
+  repairs:[['03.2025','ТР','Замена рабочего колеса (демо-аналог)'],['10.2022','ТО-2','Ревизия направляющего аппарата']],
+  docs:[['Паспорт дымососа','scan'],['Формуляр наработки','missing'],['Акт ТР 2025','scan']],
+  nsiIssues:[['ДС-7 / Дымосос котла 7 / D-31','SGK.KRT1.FAN.007','Дубли наименования'],['Нет привязки датчиков к узлу','Теги → SGK.KRT1.FAN.007.*','Теги АСУ ТП']],
+  measures:[{id:'ds-m1',name:'Балансировка колеса на ходу',eff:.25,note:'По спектру 1× оборотной частоты'},{id:'ds-m2',name:'Очистка лопаток от золовых отложений',eff:.2,note:'На останове в окно ППР'},{id:'ds-m3',name:'Замена датчика вибрации VS-068',eff:.1,note:'Восстановление достоверности канала'}],
+  readySeed:[1,1,0,1,1,0,1,1,1,0,1,1]},
+ {id:'mv7',name:'Мельница МВМ-7',model:'МВМ-315',cls:'Топливоподача',year:1986,crit:1.0,baseDeg:.028,dist:[.15,.30,.35,.15,.05],dq:.58,nsi:.41,res:93,hours:298000,
+  specs:[['Тип','Вентиляторная мельница'],['Производительность','35 т/ч'],['Частота вращения','740 об/мин'],['Привод','800 кВт'],['Дата ввода','12.1986']],
+  sensors:[['VB-521','Вибрация корпуса','мм/с',5.2,4.5,7.1,false,.08],['TE-522','Темп. подшипника','°C',77,75,90,false,.5],['AM-523','Ток двигателя','А',96,100,115,false,.3]],
+  repairs:[['05.2025','ТР','Замена броневых плит и бил'],['09.2023','ТО-2','Ревизия лопаток']],
+  docs:[['Паспорт мельницы','scan'],['Формуляр наработки','missing'],['Акт ТР 2025','scan']],
+  nsiIssues:[['МВМ-7 / Мельница 7 / М-315','SGK.KRT1.MLL.007','Дубли наименования'],['Броневые плиты: 3 разных наименования','Единая позиция каталога','Каталог ЗИП']],
+  measures:[{id:'mv-m1',name:'Замена броневых плит (план)',eff:.24,note:'Комплект на складе — дефицит, см. МТО'},{id:'mv-m2',name:'Контроль крупности помола',eff:.12,note:'Ситовой анализ ежесуточно'},{id:'mv-m3',name:'Снижение загрузки при пиковой зольности',eff:.15,note:'Совместно с шихтовкой угля'}],
+  readySeed:[0,1,1,1,0,1,1,0,1,1,0,1]},
+ {id:'sp3',name:'Сетевой подогреватель СП-3',model:'ПСГ-1300-180',cls:'Теплосеть',year:1998,crit:1.2,baseDeg:.012,dist:[.60,.28,.10,.02,0],dq:.84,nsi:.90,res:58,hours:172000,
+  specs:[['Поверхность нагрева','1300 м²'],['Давление сетевой воды','16 кгс/см²'],['Расход сетевой воды','1800 т/ч'],['Температура нагрева','до 150 °C'],['Дата ввода','10.1998']],
+  sensors:[['TE-531','Темп. сетевой воды на выходе','°C',118,125,135,true,.2],['PR-532','Перепад по сетевой воде','кПа',42,55,70,false,.3],['TE-533','Недогрев','°C',3.1,5,8,false,.05]],
+  repairs:[['08.2024','ТО-2','Чистка трубок, ревизия водяных камер'],['07.2021','ТР','Заглушение дефектных трубок (4 %)']],
+  docs:[['Паспорт сосуда (Ростехнадзор)','ok'],['Формуляр','ok'],['Протокол гидроиспытаний 2026','ok']],
+  nsiIssues:[['СП-3 / ПСГ-3 / Подогреватель сети 3','SGK.KRT1.HTR.003','Дубли наименования']],
+  measures:[{id:'sp-m1',name:'Химпромывка трубок',eff:.18,note:'В окно вывода из пика ОЗП'},{id:'sp-m2',name:'Контроль подпитки и утечек',eff:.12,note:'Баланс сетевой воды ежесуточно'},{id:'sp-m3',name:'Вихревой контроль трубок',eff:.1,note:'Выборка 15 % поверхности'}],
+  readySeed:[1,1,1,1,1,1,1,1,1,1,1,1]}
+ ];
+ U.forEach((u,i)=>{
+  u.sensors=u.sensors.map((s,j)=>{const h=hist(s[3]-s[7]*13,s[3]*.06,s[7],1000+i*77+j*13);h[13]=s[3];const m=h.slice(0,10).reduce((a,b)=>a+b,0)/10;const sd=Math.sqrt(h.slice(0,10).reduce((a,b)=>a+(b-m)*(b-m),0)/10)||1;return{ch:s[0],param:s[1],unit:s[2],val:s[3],warn:s[4],crit:s[5],less:!!s[6],hist:h,z:+((s[3]-m)/sd).toFixed(1)}});
+  u.docs=u.docs.map(d=>({name:d[0],status:d[1]}));
+  u.repairs=u.repairs.map(r=>({date:r[0],type:r[1],note:r[2]}));
+  u.nsiIssues=u.nsiIssues.map(n=>({from:n[0],to:n[1],kind:n[2],resolved:false}));
+ });
+ return {
+  units:U,
+  ppr:[
+   {id:'pp1',unit:'tg6',type:'ТР',date:'2026-12-10',down:120,status:'Запланирован',zip:'Дефицит'},
+   {id:'pp2',unit:'pe580',type:'ТО-2',date:'2026-12-06',down:16,status:'Подтверждён',zip:'В пути'},
+   {id:'pp3',unit:'ka7',type:'КР',date:'2027-05-15',down:720,status:'Запланирован',zip:'Дефицит'},
+   {id:'pp4',unit:'ds7',type:'ТО-2',date:'2026-12-02',down:12,status:'Просрочен',zip:'В наличии'},
+   {id:'pp5',unit:'mv7',type:'ТР',date:'2026-12-18',down:48,status:'Запланирован',zip:'Дефицит'},
+   {id:'pp6',unit:'sp3',type:'ТО-1',date:'2026-12-22',down:8,status:'Запланирован',zip:'В наличии'},
+   {id:'pp7',unit:'tg7',type:'ТО-1',date:'2027-01-12',down:10,status:'Запланирован',zip:'В наличии'}],
+  mto:[
+   {sku:'BRG-22320',name:'Подшипник 22320 CC/W33',unit:'pe580',qty:2,price:48500,lead:21,stock:'Дефицит'},
+   {sku:'SEAL-58B',name:'Уплотнение торцевое 58B-75',unit:'pe580',qty:4,price:12800,lead:14,stock:'В пути'},
+   {sku:'OIL-TP30',name:'Масло Tp-30, бочка 216 л',unit:'tg6',qty:6,price:31200,lead:7,stock:'В наличии'},
+   {sku:'FLT-707',name:'Фильтроэлемент масляный 707',unit:'tg6',qty:12,price:3400,lead:10,stock:'Дефицит'},
+   {sku:'GSK-PON',name:'Прокладка паронит ПОН-Б DN200',unit:'sp3',qty:20,price:860,lead:5,stock:'В наличии'},
+   {sku:'VIB-VS068',name:'Датчик вибрации VS-068 (4–20 мА)',unit:'ds7',qty:3,price:56900,lead:35,stock:'Дефицит'},
+   {sku:'BLD-MVM',name:'Броневые плиты МВМ, комплект',unit:'mv7',qty:1,price:214000,lead:45,stock:'Дефицит'},
+   {sku:'PRK-12',name:'Ремкомплект клапана ПК-4 (пружина)',unit:'ka7',qty:2,price:18700,lead:12,stock:'В пути'}],
+  incidents:[
+   {id:'r1',unit:'pe580',title:'Скачок вибрации ПЭ-580-1: 4,2 → 7,1 мм/с за 6 часов',when:'02.12.2026, смена Б',manual:'3–5 смен',records:'14 208',
+    symptoms:[['02:10','Вибрация 4,2 мм/с — норма'],['04:35','5,6 мм/с — предупредительный уровень'],['06:20','7,1 мм/с — аварийный, ток +8%'],['06:40','Подпор на всасе −0,12 МПа'],['07:05','Температура подшипника 78 → 92 °C']],
+    hyps:[
+     {cause:'Кавитация из-за снижения подпора (деаэратор Д-7, клапан ПК-4)',conf:78,tag:'Гидравлика',
+      ev:['Давление на всасе −0,12 МПа за 40 мин','Crest Factor 4,8 → 7,2 — ударные импульсы','Ток +8% при неизменной подаче','Уровень Д-7 снижается по журналу АСУ'],
+      why:['Вибрация выросла ступенчато за 6 ч','Кавитационные срывы в проточной части','Давление на всасе ниже требуемого NPSH','Уровень и давление в деаэраторе Д-7 упали','Залипание регулирующего клапана подпитки ПК-4'],
+      checks:['Проверить уровень/давление Д-7 и ход ПК-4','Замерить фактический подпор по манометрам всаса','Акустический контроль кавитации проточной части'],
+      action:'Восстановить подпор, перевести часть подачи на ПЭ-580-2 до ревизии ПК-4.'},
+     {cause:'Дисбаланс ротора после ТО-2 (11.2026)',conf:54,tag:'Механика',
+      ev:['ТО-2 выполнен 12 дней назад','В спектре доминирует 1× оборотная частота','Рост вибрации монотонный с момента пуска'],
+      why:['Вибрация растёт с момента пуска после ремонта','Дисбаланс после сборки ротора','Контрольная балансировка не зафиксирована в формуляре'],
+      checks:['Спектральный анализ: доля 1× частоты','Проверка полумуфт и шпонок','Балансировка на ходу по коэффициентам влияния'],
+      action:'Заказать балансировку на ходу; до этого — ограничение нагрузки 85%.'},
+     {cause:'Дефект подшипника / загрязнение масла',conf:41,tag:'Механика',
+      ev:['Kurtosis 3,1 → 6,4','Температура подшипника +14 °C','ISO 4406: 19/17/14 — выше целевого'],
+      why:['Ударные импульсы и рост температуры','Деградация дорожки качения','Абразив в масле из-за износа уплотнения'],
+      checks:['Феррография и счётчик частиц','Эндоскопия подшипникового узла','Замена масла с промывкой системы'],
+      action:'Отбор пробы масла сегодня; при подтверждении — внеочередная замена подшипника (ЗИП в дефиците).'},
+     {cause:'Расцентровка насос–двигатель',conf:22,tag:'Монтаж',
+      ev:['Повышена 2× частота','Осевая вибрация выше радиальной'],
+      why:['Гармоники 2× и осевая составляющая','Смещение муфты после ремонта','Просадка рамы / температурные деформации'],
+      checks:['Лазерная центровка на горячую','Проверка затяжки анкерных болтов'],
+      action:'Включить лазерную центровку в ближайшее окно ТО-2.'}]},
+   {id:'r2',unit:'tg6',title:'Падение вакуума ТГ-6: −88 → −84 кПа за смену',when:'01.12.2026, смена А',manual:'2–4 смены',records:'9 640',
+    symptoms:[['22:40','Вакуум −88 кПа — норма'],['01:15','−86,5 кПа, недогрев +1,8 °C'],['03:50','−84 кПа, O₂ в конденсате ↑'],['05:20','Расход пара на эжектор в норме']],
+    hyps:[
+     {cause:'Присосы воздуха через уплотнения ЦНД',conf:72,tag:'Герметичность',
+      ev:['O₂ в конденсате 28 → 61 мкг/кг','Вакуум падает при неизменной тепловой нагрузке','Температура циркуляционной воды стабильна'],
+      why:['Кислород в конденсате растёт','Натекание воздуха в вакуумную систему','Износ лабиринтов и сальников ЦНД после маневрирования'],
+      checks:['Опрессовка вакуумной системы мыльной эмульсией','Проверка сальниковых уплотнений ЦНД','Контроль работы сальникового эжектора'],
+      action:'Найти и устранить присос; до этого — контроль O₂ ежечасно.'},
+     {cause:'Загрязнение трубок конденсатора',conf:58,tag:'Теплообмен',
+      ev:['Недогрев 3,2 → 5,0 °C','Перепад по циркуляционной воде +12%'],
+      why:['Рост недогрева при том же расходе','Отложения на трубках снижают теплопередачу','Качество циркуляционной воды вне регламента'],
+      checks:['Осмотр водяных камер','Замер перепада по воде','Шариковая очистка в окно'],
+      action:'Запланировать шариковую очистку; корректировка водно-химического режима.'},
+     {cause:'Снижение производительности эжектора',conf:37,tag:'Вспомогательное',
+      ev:['Давление рабочего пара на эжектор −6%','Температура смеси на выходе ↑'],
+      why:['Эжектор не выбирает натёки','Падение давления рабочего пара','Засорение сопла эжектора'],
+      checks:['Проверка сопла и диффузора','Замер давления рабочего пара'],
+      action:'Ревизия эжектора при ближайшем останове.'},
+     {cause:'Рост температуры циркуляционной воды',conf:18,tag:'Режим',
+      ev:['Температура на входе +0,4 °C — незначимо'],
+      why:['Малый вклад: температура почти стабильна','Сезонный фактор исключён зимой'],
+      checks:['Сверка с журналом градирен/прудка'],
+      action:'Наблюдение; гипотеза второго порядка.'}]},
+   {id:'r3',unit:'ka7',title:'Рост температуры уходящих газов КА-7: 142 → 168 °C, шлакование',when:'30.11.2026, смена В',manual:'3–6 смен',records:'11 872',
+    symptoms:[['14:00','Темп. уходящих 142 °C — норма'],['18:30','156 °C, O₂ 6,8 → 8,1%'],['22:10','168 °C, разрежение −40 Па'],['23:40','Визуально: шлакование ширм']],
+    hyps:[
+     {cause:'Зольность угля выше паспортной (партия Березовского разреза)',conf:69,tag:'Топливо',
+      ev:['Зола в партии 14 → 23% по лабораторным пробам','Рост шлакования совпал со сменой партии','Температура в ядре факела ↑'],
+      why:['Уходящие газы греются сильнее','Шлакование поверхностей нагрева','Зольность выше проектной → рост температуры плавления золы не обеспечивается','Партия угля вне паспортных кондиций'],
+      checks:['Ситовой и зольный анализ текущей партии','Сверка с сертификатами поставщика','Тепловой баланс по обратному балансу'],
+      action:'Шихтовка до зольности ≤16%; претензия поставщику; внеочередная обдувка.'},
+     {cause:'Разбаланс дутья и тяги, присосы в топку',conf:52,tag:'Режим',
+      ev:['O₂ уходящих 6,8 → 8,9%','Разрежение −60 → −40 Па','Тяга дымососа ДС-7 снижена (см. риск узла)'],
+      why:['Избыток воздуха растёт','Присосы через неплотности + разбаланс тяги','ДС-7 работает с повышенной вибрацией — ограничение производительности'],
+      checks:['Проверка плотности лючков и лазов','Режимная наладка дутья/тяги','Совместный анализ с состоянием ДС-7'],
+      action:'Наладка режима после восстановления ДС-7; карта присосов.'},
+     {cause:'Загрязнение экономайзера',conf:44,tag:'Теплообмен',
+      ev:['Перепад по газам за экономайзером +18%','Температура питательной воды на входе стабильна'],
+      why:['Снижение теплосъёма в хвостовой части','Золовые отложения на экономайзере','Обдувка выполняется реже регламента'],
+      checks:['Контроль перепада по газам','Ревизия обдувочных аппаратов'],
+      action:'Внеочередная обдувка; проверка работоспособности ОА.'},
+     {cause:'Нарушение работы горелок / распылителей',conf:26,tag:'Горение',
+      ev:['Факел смещён по камере наблюдения','Неравномерность температур по ширине'],
+      why:['Смещение факела к ширмам','Разнос по производительности горелок','Износ распылителей после кампании'],
+      checks:['Осмотр горелок при останове','Замер расхода по горелкам'],
+      action:'Ревизия горелок в ближайшее окно.'}]}
+  ],
+  controls:{horizon:14,deg:1,load:94,amb:-24,dq:60,ppr:true,restore:'base',scenario:'winter'},
+  measures:{},readiness:{},rca:{results:{},run:null},journal:[],views:[],
+  version:'sgk-demo-2'
+ };
+}
+let SEED=makeSeed();
+let state=clone(SEED);
+let ui={tab:'overview',activeUnit:'pe580',passQ:'',passCls:'Все',passSort:'risk',pprQ:'',pprUnit:'all',pprStatus:'all',pprSort:'manual',aType:{},readyUnit:'tg6',bulk:[],menu:false,viewForm:false,rcaOpen:new Set(),journalOpen:false,progUnit:'pe580'};
+let D={};
+/* ================= MODEL ================= */
+function getM(id){if(!state.measures[id])state.measures[id]={B:[],A:null};return state.measures[id]}
+function lambda(u,useM,scale){
+ const c=state.controls;const age=(2026-u.year)/40;
+ let l=u.baseDeg*c.deg*Math.pow(c.load/100,1.7)*(.75+.55*age);
+ const cold=(u.cls==='Теплосеть'||u.cls==='Тягодутье')?Math.max(0,-c.amb-10)*.006:Math.max(0,-c.amb-20)*.003;
+ l*=1+cold;
+ if(useM){const m=getM(u.id);m.B.forEach(id=>{const ms=u.measures.find(x=>x.id===id);if(ms)l*=(1-ms.eff)})}
+ return clamp(l*(scale||1),.0004,.3);
+}
+function buildP(l){const P=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,1]];
+ for(let i=0;i<4;i++){const a=Math.min(l*(1+.3*i),.6),b=Math.min(l*.15,.1);P[i][i+1]=a;if(i<3)P[i][i+2]=b;P[i][i]=1-a-(i<3?b:0)}return P}
+function stepV(v,P){const w=[0,0,0,0,0];for(let i=0;i<5;i++)for(let j=0;j<5;j++)w[j]+=v[i]*P[i][j];return w}
+function hiOf(v){return v.reduce((a,x,i)=>a+x*HI_W[i],0)}
+function restoreDist(v,rf){const r=v.map(x=>x*(1-rf));r[0]+=rf;return r}
+function snap(v,t){return{t,risk:v[4],hi:hiOf(v),p:v.slice()}}
+function evolve(u,useM,scale){
+ const H=state.controls.horizon;const m=getM(u.id);
+ let v=u.dist.slice();
+ if(useM&&m.A)v=restoreDist(v,clamp(RF[m.A.type]*RESTORE_MUL[state.controls.restore],0,.98));
+ const P=buildP(lambda(u,useM,scale));const out=[snap(v,0)];
+ for(let t=1;t<=H;t++){v=stepV(v,P);out.push(snap(v,t))}
+ return out;
+}
+function crossRUL(series){for(const s of series){if(s.p[3]+s.p[4]>=.5)return s.t}return null}
+function computeUnit(u){
+ const base=evolve(u,false),withM=evolve(u,true);
+ const fast=evolve(u,true,1.5),slow=evolve(u,true,.6);
+ const H=state.controls.horizon;
+ let riskT=null;for(const s of withM){if(s.risk>=.10){riskT=s.t;break}}
+ const anyM=getM(u.id).B.length>0||!!getM(u.id).A;
+ return{base,withM,anyM,hi:withM[0].hi,hiBase:base[0].hi,risk:withM[H].risk,riskBase:base[H].risk,
+  rul:crossRUL(withM),rulLo:crossRUL(fast),rulHi:crossRUL(slow),riskT,lam:lambda(u,true),lamBase:lambda(u,false)};
+}
+function readyOf(u){
+ const ov=state.readiness[u.id]||{};
+ const items=READY_ITEMS.map((it,i)=>({...it,idx:i,checked:ov[i]!==undefined?ov[i]:!!u.readySeed[i]}));
+ const blocks={};let score=0;
+ for(const k in READY_BLOCKS){const its=items.filter(x=>x.b===k);const f=its.filter(x=>x.checked).length/its.length;blocks[k]=f;score+=READY_BLOCKS[k].w*f}
+ const hi=D[u.id]?D[u.id].hi:hiOf(u.dist);
+ score=Math.round(score*(0.92+0.08*hi)*100);
+ const blockers=items.filter(x=>x.crit&&!x.checked);
+ return{items,blocks,score,blockers};
+}
+function threshold(){return state.controls.scenario==='summer'?80:(state.controls.amb<0?90:80)}
+function slippedPlan(r){let d=pDate(r.date);if(!state.controls.ppr&&r.status==='Запланирован')d=addD(d,5);return d}
+function mtoCalc(){
+ return state.mto.map(p=>{
+  const u=state.units.find(x=>x.id===p.unit);
+  const dates=state.ppr.filter(r=>r.unit===p.unit).map(slippedPlan).sort((a,b)=>a-b);
+  let need=dates.find(d=>d>=TODAY);let now=false;
+  if(!need){need=new Date(TODAY);now=true}
+  const deadline=addD(need,-p.lead);const dd=days(TODAY,deadline);
+  const urg=dd<0?'Просрочено':dd<=7?'Критично':'Планово';
+  const linked=u&&(getM(u.id).B.length>0||getM(u.id).A);
+  return{...p,need,now,deadline,dd,urg,linked,uname:u?u.name:p.unit};
+ });
+}
+function alarms(){
+ const A=[];const H=state.controls.horizon;
+ state.units.forEach(u=>{const d=D[u.id];
+  if(d.risk>=.15)A.push({sev:'bad',t:'Высокий риск отказа: '+u.name,s:pct(d.risk)+' на горизонте '+H+' дн · RUL '+rulTxt(d),tab:'prog',unit:u.id});
+  u.sensors.forEach(s=>{const zz=s.less?-s.z:s.z;if(zz>2.5)A.push({sev:'warn',t:'FDC: '+s.param+' — '+u.name,s:'Нормированное отклонение z='+s.z.toFixed(1)+' · '+s.val+' '+s.unit,tab:'passport',unit:u.id})});
+ });
+ state.ppr.forEach(r=>{if(r.status==='Просрочен'){const u=state.units.find(x=>x.id===r.unit);A.push({sev:'warn',t:'ППР просрочен: '+r.type+' · '+(u?u.name:r.unit),s:'План '+fdf(pDate(r.date))+' · простой '+r.down+' ч',tab:'toir',unit:r.unit})}});
+ mtoCalc().forEach(p=>{if(p.stock==='Дефицит'&&p.dd<=7)A.push({sev:p.dd<0?'bad':'warn',t:'Дефицит ЗИП: '+p.name,s:'Дедлайн заказа '+fdf(p.deadline)+(p.dd<0?' — просрочен '+(-p.dd)+' дн':' — осталось '+p.dd+' дн'),tab:'toir',unit:p.unit})});
+ const th=threshold();
+ state.units.forEach(u=>{const r=readyOf(u);if(r.score<th&&(u.id==='tg6'||r.blockers.length>1))A.push({sev:'warn',t:'Готовность ниже порога: '+u.name,s:r.score+'% при пороге '+th+'% · блокеров: '+r.blockers.length,tab:'ready',unit:u.id})});
+ return A.sort((a,b)=>(a.sev==='bad'?0:1)-(b.sev==='bad'?0:1));
+}
+function recompute(){
+ D={};state.units.forEach(u=>D[u.id]=computeUnit(u));
+ const H=state.controls.horizon;
+ const cw=state.units.reduce((a,u)=>a+u.crit,0);
+ D._station={series:Array.from({length:H+1},(_,t)=>({t,risk:state.units.reduce((a,u)=>a+u.crit*D[u.id].withM[t].risk,0)/cw,riskBase:state.units.reduce((a,u)=>a+u.crit*D[u.id].base[t].risk,0)/cw})),
+  maxRisk:Math.max(...state.units.map(u=>D[u.id].risk)),
+  maxUnit:state.units.reduce((a,u)=>D[u.id].risk>D[a.id].risk?u:a,state.units[0]),
+  ready:Math.round(state.units.reduce((a,u)=>a+u.crit*readyOf(u).score,0)/cw),
+  alarms:alarms()};
+ D._mto=mtoCalc();
+ D._deficit=D._mto.filter(p=>p.stock==='Дефицит').reduce((a,p)=>a+p.qty*p.price,0);
+ D._defN=D._mto.filter(p=>p.stock==='Дефицит').length;
+}
+/* ================= HEADER / RAIL ================= */
+function updateHeader(){
+ const s=D._station;
+ $('#h-risk').textContent=pct(s.maxRisk);
+ $('#h-risk').className='v num '+(s.maxRisk>=.15?'bad':'');
+ $('#h-ready').textContent=s.ready+'%';
+ $('#h-ready').className='v num';
+ $('#h-ready').style.color=s.ready>=threshold()?'':'var(--red)';
+ $('#h-alarm').textContent=s.alarms.length;
+ $('#h-deficit').textContent=D._deficit>=1e6?(D._deficit/1e6).toFixed(2)+' млн ₽':rub(D._deficit);
+ $('#nb-alarm').textContent=s.alarms.length;
+ $('#nb-def').textContent=D._defN;
+ const doneR=Object.values(state.rca.results).length;
+ $('#nb-rca').textContent=state.incidents.length-doneR||'✓';
+}
+function syncRail(){
+ const c=state.controls;
+ const set=(id,v)=>{const el=$(id);el.value=v;fill(el)};
+ set('#r-horizon',c.horizon);set('#r-deg',c.deg);set('#r-load',c.load);set('#r-amb',c.amb);set('#r-dq',c.dq);
+ $('#r-ppr').checked=c.ppr;$('#r-restore').value=c.restore;$('#r-scenario').value=c.scenario;
+ $('#v-horizon').textContent=c.horizon+' дн';
+ $('#v-deg').textContent='×'+c.deg.toFixed(2);
+ $('#v-load').textContent=c.load+'%';
+ $('#v-amb').textContent=(c.amb<0?'−':'+')+Math.abs(c.amb)+'°C';
+ $('#v-dq').textContent=c.dq+'%';
+ $('#ro-date').textContent=fdf(addD(TODAY,c.horizon));
+ const heat=clamp(Math.round(60+(18-c.amb)*1.05),40,160);
+ $('#ro-heat').textContent=heat+'% нормы';
+ const u=state.units.find(x=>x.id===ui.progUnit)||state.units[0];const d=D[u.id];
+ $('#ro-lam').textContent=d.lam.toFixed(4)+' /сут';
+ $('#ro-rul').textContent=(d.rul==null?'>'+c.horizon:d.rul===0?'порог пройден':d.rul)+' дн'+(d.rulLo!=null&&d.rulHi!=null&&d.rul>0?' ['+d.rulLo+'–'+d.rulHi+']':'');
+}
+function fill(el){const min=+el.min,max=+el.max,v=+el.value;el.style.setProperty('--p',((v-min)/(max-min)*100)+'%')}
+/* ================= CHARTS ================= */
+function niceMax(v){return Math.max(.2,Math.ceil(v*100/5)*5/100)}
+function riskChart(base,withM,o){
+ const W=760,Hh=280,L=48,R=14,T=20,B=34,H=state.controls.horizon;
+ const maxY=o.maxY||niceMax(Math.max(...base.map(s=>s.risk),...withM.map(s=>s.risk)));
+ const x=t=>L+(W-L-R)*t/H,y=r=>T+(Hh-T-B)*(1-r/maxY);
+ const pts=a=>a.map((s,i)=>(i?'L':'M')+x(s.t).toFixed(1)+' '+y(s.risk).toFixed(1)).join(' ');
+ const area=pts(base)+' L'+x(H)+' '+y(0)+' L'+x(0)+' '+y(0)+' Z';
+ let grid='';for(let i=0;i<=4;i++){const gv=maxY*i/4,gy=y(gv);grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy+'" y2="'+gy+'" stroke="#E6E6E6" stroke-width="1"/><text x="'+(L-7)+'" y="'+(gy+4)+'" fill="#5A5A5A" font-size="10" text-anchor="end">'+Math.round(gv*100)+'%</text>'}
+ let xl='';const step=Math.max(1,Math.round(H/7));for(let t=0;t<=H;t+=step){xl+='<text x="'+x(t)+'" y="'+(Hh-10)+'" fill="#5A5A5A" font-size="10" text-anchor="middle">'+fd(addD(TODAY,t))+'</text>'}
+ let marks='';(o.ppr||[]).forEach(r=>{const d=slippedPlan(r);const t=days(TODAY,d);if(t>=0&&t<=H){marks+='<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+T+'" y2="'+y(0)+'" stroke="#A5A5A5" stroke-width="1.4" stroke-dasharray="4 4"/><text x="'+x(t)+'" y="'+(T-6)+'" fill="#5A5A5A" font-size="9.5" text-anchor="middle" font-weight="700">'+r.type+'</text>'}});
+ let th='';if(maxY>=.1){th='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(.1)+'" y2="'+y(.1)+'" stroke="#5A5A5A" stroke-width="1" stroke-dasharray="2 4"/><text x="'+(W-R)+'" y="'+(y(.1)-5)+'" fill="#5A5A5A" font-size="9.5" text-anchor="end" font-weight="700">порог 10%</text>'}
+ return '<div class="chart-wrap"><svg viewBox="0 0 '+W+' '+Hh+'" data-chart="risk" data-src="'+(o.src||'station')+'" data-h="'+H+'" data-max="'+maxY+'">'
+ +grid+th+'<path d="'+area+'" fill="#E6E6E6"/><path d="'+pts(base)+'" fill="none" stroke="#C12828" stroke-width="2.4" stroke-linecap="round"/><path d="'+pts(withM)+'" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>'+marks+xl
+ +'<line class="hx" x1="-9" x2="-9" y1="'+T+'" y2="'+y(0)+'" stroke="#000" stroke-width="1" opacity=".5"/></svg></div>';
+}
+function gauge(val,label,color){
+ const C=Math.PI*55,v=clamp(val,0,100)/100*C;
+ return '<div class="gauge"><svg viewBox="0 0 140 92"><path d="M15 82 A55 55 0 0 1 125 82" fill="none" stroke="#E6E6E6" stroke-width="11" stroke-linecap="round"/><path class="garc" d="M15 82 A55 55 0 0 1 125 82" fill="none" stroke="'+color+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+v.toFixed(1)+' 999"/><text x="70" y="72" text-anchor="middle" fill="#000" font-size="26" font-weight="800">'+Math.round(val)+'%</text></svg><div class="gl">'+label+'</div></div>';
+}
+function donut(p){
+ const C=2*Math.PI*40,v=clamp(p,0,1)*C;
+ return '<svg viewBox="0 0 100 100" style="width:130px;height:130px"><circle cx="50" cy="50" r="40" fill="none" stroke="#E6E6E6" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+v.toFixed(1)+' 999" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .6s"/><text x="50" y="47" text-anchor="middle" fill="#000" font-size="19" font-weight="800">'+Math.round(p*100)+'%</text><text x="50" y="62" text-anchor="middle" fill="#5A5A5A" font-size="7.5">нормализовано</text></svg>';
+}
+function spark(h,color){
+ const mn=Math.min(...h),mx=Math.max(...h),rg=(mx-mn)||1;
+ const pts=h.map((v,i)=>(i*(90/13)).toFixed(1)+','+(24-(v-mn)/rg*20+2).toFixed(1)).join(' ');
+ return '<svg class="spark" viewBox="0 0 90 28" style="width:90px;height:28px"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+}
+function hibar(hi){
+ const p=Math.round(hi*100);
+ return '<div class="hiwrap"><div class="hibar"><i class="'+(p<50?'low':'')+'" style="width:'+p+'%"></i></div><span class="num">'+p+'%</span></div>';
+}
+function riskChip(r){const p=Math.round(r*100);return '<span class="chip '+(p>=15?'bad':p>=8?'warn':'ok')+'">'+(p>=15?'КРИТ ':p>=8?'ВНИМ ':'')+p+'%</span>'}
+function rulTxt(d){const H=state.controls.horizon;if(d.rul==null)return '&gt;'+H+' дн';if(d.rul===0)return 'порог пройден';const rng=(d.rulLo!=null&&d.rulHi!=null)?' <span class="mut">['+d.rulLo+'–'+d.rulHi+']</span>':'';return d.rul+' дн'+rng}
+function barRow(label,v,opts){
+ opts=opts||{};const p=clamp(Math.round(v),0,100);
+ const sw=opts.pat?'<svg class="swatch" aria-hidden="true"><rect width="12" height="12" fill="url(#'+opts.pat+')"/></svg>':'<span class="dotk" style="background:'+(opts.red&&p<(opts.th||0)?'var(--red)':'var(--black)')+'"></span>';
+ return '<div class="brow"'+(opts.action?' data-action="'+opts.action+'" data-unit="'+opts.unit+'" style="cursor:pointer"':'')+'><span class="bl">'+sw+label+'</span><div class="btrack"><i class="'+(opts.red&&p<(opts.th||0)?'red':'')+'" style="width:'+p+'%"></i>'+(opts.gap?'<span class="gap" style="width:'+(100-p)+'%"></span>':'')+'</div><span class="bv num">'+p+'%</span></div>';
+}
+/* ================= RENDER: OVERVIEW ================= */
+function renderOverview(){
+ const s=D._station,H=state.controls.horizon,th=threshold();
+ const top=[...state.units].sort((a,b)=>D[b.id].risk-D[a.id].risk);
+ const delta=s.maxRisk-D[s.maxUnit.id].riskBase;
+ const kpis='<div class="kpis">'
+ +'<div class="card kpi k-red rv" style="--d:.02s"><div class="kl">'+icon('flame',14)+'Критический риск · '+H+' дн</div><div class="kv num">'+Math.round(s.maxRisk*100)+'<small>%</small>'+(delta<-.005?'<span class="delta">меры '+Math.round(delta*100)+' п.п.</span>':'')+'</div><div class="ks">'+s.maxUnit.name+' · RUL '+rulTxt(D[s.maxUnit.id])+'</div></div>'
+ +'<div class="card kpi k-black rv" style="--d:.08s"><div class="kl">'+icon('shield',14)+'Готовность к ОЗП</div><div class="kv num">'+s.ready+'<small>%</small></div><div class="ks">Порог пуска: '+th+'% · '+(s.ready>=th?'станция готова':'<b style="color:var(--red)">есть блокеры</b>')+'</div></div>'
+ +'<div class="card kpi k-black rv" style="--d:.14s"><div class="kl">'+icon('alert',14)+'Активные алармы</div><div class="kv num">'+s.alarms.length+'</div><div class="ks">'+s.alarms.filter(a=>a.sev==='bad').length+' критических · '+s.alarms.filter(a=>a.sev==='warn').length+' предупредительных</div></div>'
+ +'<div class="card kpi k-black rv" style="--d:.2s"><div class="kl">'+icon('box',14)+'Дефицит ЗИП</div><div class="kv num">'+(D._deficit/1e6).toFixed(2)+'<small> млн ₽</small></div><div class="ks">'+D._defN+' позиций · дедлайны по прогнозу отказов</div></div></div>';
+ const trio='<div class="trio">'
+ +'<div class="card concept c1 rv" style="--d:.1s" data-action="goto" data-tab="passport"><div class="cno">КОНТУР 01 · РАБОТАЕТ СЕЙЧАС · БЕЗ ИИ</div><h4>Цифровой паспорт + предиктив на математике</h4><p>Паспорта узлов, цепи Маркова, HI/RUL и дашборды готовности — понятные инструменты до глобальной нормализации данных. Позиция СГК из протокола: «нужно то, что можно применить уже сейчас».</p><div class="cgo">Открыть паспорт '+icon('arrow',12)+'</div></div>'
+ +'<div class="card concept c2 rv" style="--d:.18s" data-action="goto" data-tab="rca"><div class="cno">КОНТУР 02 · ПИЛОТ 2027 · ЛОКАЛЬНЫЙ ИИ</div><h4>RCA «автоматизированная интуиция»</h4><p>Быстрый поиск корневых причин на ограниченном массиве своих данных. Модель (например, Qwen) разворачивается в контуре СГК — данные не покидают периметр. Подтверждение — человеком.</p><div class="cgo">Смотреть концепт RCA '+icon('arrow',12)+'</div></div>'
+ +'<div class="card concept c3 rv" style="--d:.26s" data-action="goto" data-tab="toir"><div class="cno">КОНТУР 03 · ТОЧЕЧНАЯ ЭКСПЕРТИЗА ABIROY</div><h4>Диагностика ТОиР — силами СГК</h4><p>Внутренняя команда СГК ведёт диагностику сама; ABIROY подключается точечно: нормализация справочников НСИ, методология эффекта, экспертная поддержка без перегрузки ресурсов.</p><div class="cgo">ППР · контуры · МТО '+icon('arrow',12)+'</div></div></div>';
+ const chart='<div class="card rv" style="--d:.15s"><div class="kick">ISO 13374 · HA + PA</div><h3 class="ct">'+icon('trend')+'Средневзвешенный риск станции · горизонт '+H+' дн</h3>'
+ +'<div class="legend"><span class="li"><span class="ln" style="background:var(--red)"></span>Базовый прогноз</span><span class="li"><span class="ln dash"></span>С применёнными мерами</span><span class="li"><span class="ln" style="background:var(--grey)"></span>Маркеры ППР</span></div>'
+ +riskChart(s.series.map(x=>({t:x.t,risk:x.riskBase})),s.series,{src:'station',ppr:state.ppr})
+ +'<p class="mut" style="margin-top:8px">Наведите курсор на кривую — значения по дням. Модель: цепи Маркова 5 состояний, суточный шаг; без ИИ, полностью прозрачна.</p></div>';
+ const fleet='<div class="card rv" style="--d:.2s"><div class="kick k">Парк узлов · 8 позиций</div><h3 class="ct">'+icon('gauge')+'Состояние оборудования</h3><div class="tscroll"><table class="tb"><thead><tr><th>Узел</th><th>Класс</th><th>Health Index</th><th>RUL</th><th>Риск '+H+'д</th><th>Ресурс</th><th></th></tr></thead><tbody>'
+ +top.map(u=>{const d=D[u.id];return '<tr class="click" data-action="goto" data-tab="passport" data-unit="'+u.id+'"><td><b>'+u.name+'</b><div class="mut">'+u.model+' · '+u.year+' г.</div></td><td><span class="chip mut">'+u.cls+'</span></td><td>'+hibar(d.hi)+'</td><td class="num">'+rulTxt(d)+'</td><td>'+riskChip(d.risk)+'</td><td class="num">'+u.res+'%</td><td style="color:var(--grey)">'+icon('arrow',14)+'</td></tr>'}).join('')
+ +'</tbody></table></div></div>';
+ const al='<div class="card rv" style="--d:.25s"><div class="kick">Лента событий</div><h3 class="ct">'+icon('alert')+'Алармы и отклонения</h3>'
+ +(s.alarms.length?s.alarms.slice(0,9).map(a=>'<div class="alarm '+a.sev+'" data-action="goto" data-tab="'+a.tab+'" data-unit="'+(a.unit||'')+'"><span class="ad"></span><div class="at"><b>'+esc(a.t)+'</b><span>'+esc(a.s)+'</span></div><span class="ago">›</span></div>').join(''):'<p class="mut">Активных отклонений нет.</p>')
+ +(s.alarms.length>9?'<p class="mut">…и ещё '+(s.alarms.length-9)+' — см. профильные разделы.</p>':'')
+ +'<details '+(ui.journalOpen?'open':'')+' data-jkey="journal" style="margin-top:12px"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--graphite)">Журнал действий оператора ('+state.journal.length+')</summary><div style="margin-top:8px;max-height:180px;overflow-y:auto">'
+ +(state.journal.length?state.journal.slice().reverse().map(j=>'<div class="ro"><span>'+j.t+'</span><b>'+esc(j.text)+'</b></div>').join(''):'<p class="mut">Действия появятся здесь: меры, ремонты, решения RCA, нормализация НСИ.</p>')+'</div></details></div>';
+ const ready='<div class="card rv" style="--d:.3s"><div class="kick k">Готовность к пуску · порог '+th+'%</div><h3 class="ct">'+icon('shield')+'Скоринг по узлам</h3>'
+ +state.units.map(u=>{const r=readyOf(u);return barRow(u.name.replace('Питательный насос ','').replace('Котлоагрегат ','КА-').replace('Турбоагрегат ',''),r.score,{red:true,th:th})}).join('')
+ +'<div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn sm" data-action="goto" data-tab="ready">Чек-лист и акт готовности '+icon('arrow',12)+'</button></div></div>';
+ $('#p-overview').innerHTML='<div class="kick">Пульс станции · '+fdf(TODAY)+' · ОЗП 2026/27</div><h2 class="pt">Красноярская ТЭЦ-1 — демо-контур надёжности</h2><p class="psub">Три контура из протокола PR-SGK-261015: работающие инструменты без ИИ — сейчас; локальный ИИ для RCA — пилот следующей волны; точечная экспертиза ABIROY по ТОиР и НСИ — параллельно.</p>'
+ +kpis+trio+'<div class="g2 mb"><div>'+chart+'<div style="height:14px"></div>'+fleet+'</div><div>'+al+'<div style="height:14px"></div>'+ready+'</div></div>';
+}
+/* ================= RENDER: PASSPORT ================= */
+function renderPassport(){
+ const classes=['Все',...new Set(state.units.map(u=>u.cls))];
+ let list=state.units.filter(u=>(ui.passCls==='Все'||u.cls===ui.passCls)&&(u.name+' '+u.model).toLowerCase().includes(ui.passQ.toLowerCase()));
+ const sorters={risk:(a,b)=>D[b.id].risk-D[a.id].risk,hi:(a,b)=>D[a.id].hi-D[b.id].hi,res:(a,b)=>b.res-a.res,name:(a,b)=>a.name.localeCompare(b.name,'ru')};
+ list.sort(sorters[ui.passSort]||sorters.risk);
+ if(!list.find(u=>u.id===ui.activeUnit)&&list.length)ui.activeUnit=list[0].id;
+ const u=state.units.find(x=>x.id===ui.activeUnit)||state.units[0];
+ const d=D[u.id];const m=getM(u.id);
+ const listH='<div class="ulist">'+list.map(x=>{const dx=D[x.id];return '<div class="ucard '+(x.id===u.id?'on':'')+'" data-action="unit-select" data-unit="'+x.id+'"><div class="un"><span>'+x.name+'</span>'+riskChip(dx.risk)+'</div><div class="um">'+x.model+' · '+x.year+' г. · '+x.cls+'</div><div class="ur">'+hibar(dx.hi)+'<span class="mut num">рес. '+x.res+'%</span></div></div>'}).join('')+(list.length?'':'<p class="mut">Ничего не найдено — измените фильтр.</p>')+'</div>';
+ const st=d.hi>=.75?['ok','Исправен']:d.hi>=.5?['warn','Ограниченно работоспособен']:['bad','Предаварийное состояние'];
+ const head='<div class="phead"><div class="pi"><div class="kick">Цифровой паспорт · '+u.cls+'</div><h3>'+u.name+'</h3><div class="pm">'+u.model+' · ввод '+u.year+' · наработка '+NF.format(u.hours)+' ч</div><div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap"><span class="chip '+st[0]+'">'+st[1]+'</span>'+(m.A?'<span class="chip ok">Ремонт '+m.A.type+' применён</span>':'')+(m.B.length?'<span class="chip info">Меры на ходу: '+m.B.length+'</span>':'')+'</div></div>'
+ +'<div class="pstats"><div class="pstat"><div class="l">Health Index</div><div class="v num" style="color:'+(d.hi>=.5?'var(--black)':'var(--red)')+'">'+Math.round(d.hi*100)+'%</div></div><div class="pstat"><div class="l">RUL (медиана)</div><div class="v num">'+(d.rul==null?'&gt;'+state.controls.horizon:d.rul===0?'порог пройден':d.rul+' дн')+'</div></div><div class="pstat"><div class="l">Риск '+state.controls.horizon+'д</div><div class="v num">'+Math.round(d.risk*100)+'%</div></div><div class="pstat"><div class="l">Качество данных</div><div class="v num" style="color:'+(u.dq*100>=state.controls.dq?'var(--black)':'var(--red)')+'">'+Math.round(u.dq*100)+'%</div></div></div></div>';
+ const ident='<div class="card mb rv"><div class="kick">Идентификация · НСИ</div><h3 class="ct">'+icon('id')+'Единый код и привязки</h3><div class="idgrid">'
+ +[['Код НСИ (целевой)','SGK.KRT1.'+({Котёл:'BLR',Турбина:'TRB',Насос:'PMP',Тягодутье:'FAN',Топливоподача:'MLL',Теплосеть:'HTR'}[u.cls]||'EQ')+'.'+u.id.toUpperCase()],['Станция','Красноярская ТЭЦ-1 (демо)'],['Заводской тип',u.model],['Год ввода',String(u.year)],['Наработка',NF.format(u.hours)+' ч'],['Заявленный ресурс',u.res+' %']].map(c=>'<div class="idcell"><div class="l">'+c[0]+'</div><div class="v num">'+esc(c[1])+'</div></div>').join('')+'</div></div>';
+ const specs='<div class="card rv"><div class="kick k">Технические характеристики</div><h3 class="ct">'+icon('book')+'Паспортные данные</h3><table class="spec-t">'+u.specs.map(s=>'<tr><td>'+s[0]+'</td><td>'+s[1]+'</td></tr>').join('')+'</table></div>';
+ const res='<div class="card rv"><div class="kick">Ресурс и наработка</div><h3 class="ct">'+icon('clock')+'Выработка заявленного срока</h3>'
+ +barRow('Заявленный ресурс',u.res,{red:true,th:0}).replace('class="brow"','class="brow"')
+ +barRow('Health Index',Math.round(d.hi*100),{})
+ +barRow('Качество данных',Math.round(u.dq*100),{})
+ +'<p class="mut">Остаточный ресурс по математической модели (без ИИ): RUL '+rulTxt(d)+'. Диапазон — чувствительность к λ ×0.6…×1.5 и качеству данных.</p></div>';
+ const repairs='<div class="card rv"><div class="kick k">История ремонтов</div><h3 class="ct">'+icon('wrench')+'Формуляр</h3><div class="tl">'+u.repairs.map(r=>'<div class="ti"><div class="td">'+r.date+' · '+r.type+'</div><div class="tt">'+r.type+' — '+({['ТО-1']:'обслуживание',['ТО-2']:'обслуживание с ревизией',['ТР']:'текущий ремонт',['КР']:'капитальный ремонт'}[r.type]||'')+'</div><div class="tx">'+esc(r.note)+'</div></div>').join('')+'</div></div>';
+ const docSt={ok:['ok','Нормализован'],scan:['warn','Скан · оцифровка'],missing:['bad','Отсутствует']};
+ const docs='<div class="card rv"><div class="kick k">Документация</div><h3 class="ct">'+icon('file')+'Комплект паспорта</h3>'+u.docs.map(x=>{const s=docSt[x.status];return '<div class="doc">'+icon('file',15)+'<span class="dn">'+esc(x.name)+'</span><span class="chip '+s[0]+'">'+s[1]+'</span></div>'}).join('')+'<p class="mut">В пилоте оригиналы хранятся в контуре СГК; в демо — только реестр.</p></div>';
+ const nsiDone=u.nsiIssues.every(i=>i.resolved);
+ const nsi='<div class="card rv"><div class="kick">НСИ · экспертная поддержка ABIROY</div><h3 class="ct">'+icon('gear')+'Нормализация справочников</h3><div class="nsigrid"><div style="display:flex;justify-content:center">'+donut(u.nsi)+'</div><div>'
+ +u.nsiIssues.map(i=>'<div class="nsi-issue '+(i.resolved?'resolved':'')+'"><span class="chip mut">'+i.kind+'</span><span class="from">'+esc(i.from)+'</span><span class="arr">→</span><span class="to">'+esc(i.to)+'</span>'+(i.resolved?'<span class="chip ok">готово</span>':'')+'</div>').join('')
+ +'<div style="display:flex;gap:9px;align-items:center;margin-top:9px;flex-wrap:wrap"><button class="btn sm" data-action="norm-nsi" data-unit="'+u.id+'" '+(nsiDone?'disabled':'')+'>'+icon('check',13)+(nsiDone?'Справочники нормализованы':'Нормализовать (демо)')+'</button><span class="mut">Точечная работа без перегрузки команды СГК — позиция из протокола, п.3.</span></div></div></div></div>';
+ const zThr=2.5;
+ const sens='<div class="card rv"><div class="kick k">Телеметрия · ISO 13374 DA + SD</div><h3 class="ct">'+icon('pulse')+'Датчики и детектор аномалий (FDC)</h3><div class="tscroll"><table class="tb"><thead><tr><th>Канал</th><th>Параметр</th><th>Текущее</th><th>Warn / Crit</th><th>Тренд 14 тч</th><th>FDC z</th><th>Статус</th></tr></thead><tbody>'
+ +u.sensors.map(s=>{const zz=s.less?-s.z:s.z;const bad=s.less?s.val<=s.crit:s.val>=s.crit;const warn=s.less?s.val<=s.warn:s.val>=s.warn;const st2=bad?['bad','Аварийный']:warn?['warn','Предупред.']:['ok','Норма'];const col=zz>zThr?'#C12828':'#5A5A5A';
+  return '<tr><td class="num">'+s.ch+'</td><td>'+s.param+'</td><td class="num"><b>'+s.val+'</b> '+s.unit+'</td><td class="num mut">'+s.warn+' / '+s.crit+'</td><td>'+spark(s.hist,col)+'</td><td class="num" style="color:'+col+'">'+(s.z>0?'+':'')+s.z.toFixed(1)+'</td><td><span class="chip '+st2[0]+'">'+st2[1]+'</span>'+(zz>zThr?' <span class="chip warn">FDC</span>':'')+'</td></tr>'}).join('')
+ +'</tbody></table></div><p class="mut" style="margin-top:8px">FDC: нормированное отклонение от базового окна (10 точек), порог |z| &gt; 2.5. Вибрация — ISO 20816 (СКЗ), масло — ISO 4406. Расширенные признаки: Kurtosis, Crest Factor.</p></div>';
+ $('#p-passport').innerHTML='<div class="kick">Концепт «Цифровой паспорт» · шаг 1 протокола</div><h2 class="pt">Цифровой паспорт оборудования</h2><p class="psub">Единая карточка узла: идентификация НСИ, паспортные данные, ресурс, история ремонтов, документация и живая телеметрия. Работает без ИИ — то, что можно применить до глобальной нормализации данных.</p>'
+ +'<div class="toolbar"><div class="inp-search">'+icon('search',14)+'<input type="text" placeholder="Поиск узла…" value="'+esc(ui.passQ)+'" data-role="pass-q" aria-label="Поиск узла"></div>'
+ +classes.map(c=>'<button class="fchip '+(ui.passCls===c?'on':'')+'" data-action="chip-class" data-cls="'+c+'">'+c+'</button>').join('')
+ +'<div class="sp"></div><select data-role="pass-sort" aria-label="Сортировка узлов"><option value="risk" '+(ui.passSort==='risk'?'selected':'')+'>Сортировка: риск</option><option value="hi" '+(ui.passSort==='hi'?'selected':'')+'>Сортировка: HI</option><option value="res" '+(ui.passSort==='res'?'selected':'')+'>Сортировка: ресурс</option><option value="name" '+(ui.passSort==='name'?'selected':'')+'>Сортировка: имя</option></select></div>'
+ +'<div class="passgrid"><div>'+listH+'</div><div>'+head+ident+'<div class="g2e mb">'+specs+res+'</div><div class="g2e mb">'+repairs+docs+'</div>'+nsi+'<div style="height:14px"></div>'+sens+'</div></div>';
+}
+/* ================= RENDER: PROG ================= */
+function renderProg(){
+ const u=state.units.find(x=>x.id===ui.progUnit)||state.units[0];const d=D[u.id];const H=state.controls.horizon;
+ const sel='<div class="toolbar"><label class="fl" style="flex-direction:row;align-items:center;gap:9px">Активный узел <select data-role="prog-unit-select" style="min-width:260px">'+state.units.map(x=>'<option value="'+x.id+'" '+(x.id===u.id?'selected':'')+'>'+x.name+' · '+x.model+'</option>').join('')+'</select></label><div class="sp"></div><button class="btn sm" data-action="open-matrix" data-unit="'+u.id+'">'+icon('gear',13)+'Матрица переходов 5×5</button><button class="btn sm" data-action="goto" data-tab="passport" data-unit="'+u.id+'">'+icon('id',13)+'Паспорт узла</button></div>';
+ const rel=1-d.risk;
+ const kpis='<div class="kpis" style="grid-template-columns:repeat(4,1fr)">'
+ +'<div class="card kpi k-black rv"><div class="kl">'+icon('gauge',14)+'Health Index · HA</div><div class="kv num">'+Math.round(d.hi*100)+'<small>%</small></div><div class="ks">'+(d.anyM?'с учётом мер · базовый '+Math.round(d.hiBase*100)+'%':'базовое состояние')+'</div></div>'
+ +'<div class="card kpi k-red rv" style="--d:.06s"><div class="kl">'+icon('flame',14)+'Риск отказа · '+H+' дн</div><div class="kv num">'+Math.round(d.risk*100)+'<small>%</small>'+(d.riskBase-d.risk>.005?'<span class="delta">−'+Math.round((d.riskBase-d.risk)*100)+' п.п.</span>':'')+'</div><div class="ks">базовый без мер: '+Math.round(d.riskBase*100)+'%</div></div>'
+ +'<div class="card kpi k-black rv" style="--d:.12s"><div class="kl">'+icon('clock',14)+'RUL · PA (ISO 13381-1)</div><div class="kv num" style="font-size:24px">'+rulTxt(d)+'</div><div class="ks">медиана достижения S₃+S₄ ≥ 50%</div></div>'
+ +'<div class="card kpi k-black rv" style="--d:.18s"><div class="kl">'+icon('shield',14)+'Безотказность</div><div class="kv num">'+Math.round(rel*100)+'<small>%</small></div><div class="ks">порог допуска ≥ 75% · '+(rel>=.75?'в норме':'<b style="color:var(--red)">ниже порога</b>')+'</div></div></div>';
+ const chart='<div class="card mb rv"><div class="kick">Кривая вероятности отказа · HA + PA</div><h3 class="ct">'+icon('trend')+'Прогноз до '+fdf(addD(TODAY,H))+'</h3>'
+ +'<div class="legend"><span class="li"><span class="ln" style="background:var(--red)"></span>Базовый</span><span class="li"><span class="ln dash"></span>С мерами (контуры А+Б)</span><span class="li"><span class="ln" style="background:var(--grey)"></span>ППР узла</span><span class="li"><span class="ln" style="background:var(--graphite)"></span>Порог 10%</span></div>'
+ +riskChart(d.base,d.withM,{src:u.id,ppr:state.ppr.filter(r=>r.unit===u.id)})+'</div>';
+ let cal='';for(let t=0;t<=H;t++){const r=d.withM[t].risk;const cls=r>=.15?'b':r>=.07?'w':'';const pp=state.ppr.some(x=>x.unit===u.id&&days(TODAY,slippedPlan(x))===t);cal+='<div class="cd '+cls+(t===H?' target':'')+'" title="'+fdf(addD(TODAY,t))+' · риск '+Math.round(r*100)+'%'+(pp?' · ППР':'')+'">'+(pp?'<span class="pp"></span>':'')+'</div>'}
+ const calC='<div class="card rv"><div class="kick k">Календарь горизонта</div><h3 class="ct">'+icon('clock')+'Риск по дням · цель '+fdf(addD(TODAY,H))+'</h3><div class="cal">'+cal+'</div><div class="legend" style="margin-top:10px"><span class="li"><span class="dotk" style="background:var(--white);border:1px solid var(--lg1)"></span>&lt;7%</span><span class="li"><span class="dotk" style="background:var(--lg1)"></span>7–15%</span><span class="li"><span class="dotk" style="background:var(--red)"></span>≥15%</span><span class="li"><span class="dotk"></span>ППР</span><span class="li"><span class="dotk" style="background:var(--white);outline:2px solid var(--black)"></span>целевая дата</span></div></div>';
+ const miles=[0,Math.round(H/4),Math.round(H/2),H];
+ const dist='<div class="card rv"><div class="kick k">Распределение состояний</div><h3 class="ct">'+icon('gear')+'Эволюция P(S₀…S₄) · с мерами</h3><div class="tscroll"><table class="tb" style="min-width:520px"><thead><tr><th>t, дн</th><th>S₀ исправен</th><th>S₁ лёгкая деград.</th><th>S₂ умеренная</th><th>S₃ тяжёлая</th><th>S₄ отказ</th><th>HI</th></tr></thead><tbody>'
+ +miles.map(t=>{const s=d.withM[t];return '<tr><td class="num">'+t+' <span class="mut">'+fd(addD(TODAY,t))+'</span></td>'+s.p.map((p,i)=>'<td class="num" style="color:'+(i===4&&p>.1?'var(--red)':'var(--black)')+'">'+(p*100).toFixed(1)+'%</td>').join('')+'<td class="num">'+Math.round(s.hi*100)+'%</td></tr>'}).join('')
+ +'</tbody></table></div><p class="mut" style="margin-top:8px">λ эфф. = '+d.lam.toFixed(4)+' /сут (базовая '+d.lamBase.toFixed(4)+'). Суточный шаг; S₄ — поглощающее состояние. Меры контура Б снижают интенсивности переходов, ремонт контура А переносит распределение к S₀ с остаточным риском.</p></div>';
+ $('#p-prog').innerHTML='<div class="kick">Предиктивная аналитика · без ИИ · математическая модель</div><h2 class="pt">Прогноз отказов и остаточный ресурс</h2><p class="psub">Цепи Маркова, Health Index и RUL с диапазоном чувствительности — прозрачный расчёт, который можно проверить вручную. Аналог Python-моделей для дашбордов готовности из протокола, п.2.</p>'
+ +sel+kpis+chart+'<div class="g2e mb">'+calC+dist+'</div>';
+}
+/* ================= RENDER: RCA ================= */
+function rcaGate(inc){const u=state.units.find(x=>x.id===inc.unit);return{dq:Math.round(u.dq*100),ok:u.dq*100>=state.controls.dq}}
+function renderRCA(){
+ const run=state.rca.run;
+ const intro='<div class="card mb rv" style="border-left:3px solid var(--red)"><div class="kick">Концепт · пилот «следующей волны» 2027</div><h3 class="ct">'+icon('ai')+'RCA «автоматизированная интуиция» — локальная модель в контуре СГК</h3>'
+ +'<div class="g2e"><div><p style="font-size:12.5px;color:var(--graphite)">Снимает опасения из протокола: <b style="color:var(--black)">скепсис к качеству исторических данных</b> и нежелание масштабного внедрения до 2027. Поэтому — быстрый пилот на ограниченном массиве: один узел, ~3 месяца истории, локальная модель (например, Qwen) на мощностях СГК.</p>'
+ +'<div class="checks" style="margin-top:8px"><div class="ck">Данные не покидают периметр СГК — инференс on-prem, без внешних API</div><div class="ck">Каждая гипотеза — с доказательствами из журналов и телеметрии, цепочка «5 почему»</div><div class="ck">Решение подтверждает человек: эксперт принимает или отклоняет гипотезу</div><div class="ck">Допуск по качеству данных: ниже порога — анализ не запускается, сначала НСИ/датчики</div></div></div>'
+ +'<div><div class="ro"><span>Порог допуска данных (панель слева)</span><b class="num">'+state.controls.dq+'%</b></div><div class="ro"><span>Формат пилота</span><b>1 узел · ~3 мес истории</b></div><div class="ro"><span>Целевой срок ручного RCA</span><b>2–6 смен</b></div><div class="ro"><span>Целевое время локальной модели</span><b>≈ 10–15 мин</b></div><div class="ro"><span>Статус в демо</span><b style="color:var(--red)">симуляция на обезличенных данных</b></div>'
+ +'<p class="mut" style="margin-top:8px">В боевом пилоте шаги те же: чтение журналов → retrieval по базе знаний ТОиР и формуляру → дерево причин → ранжирование. Здесь логика воспроизведена детерминированно, без обращения к модели.</p></div></div></div>';
+ const cards=state.incidents.map(inc=>{
+  const u=state.units.find(x=>x.id===inc.unit);const g=rcaGate(inc);const res=state.rca.results[inc.id];const running=run&&run.inc===inc.id;
+  let body='';
+  if(running){
+   body='<div class="prog"><i style="width:'+Math.round(run.stage/run.total*100)+'%"></i></div><div class="console">'+run.log.map((l,i)=>'<div class="cl '+(i<run.log.length-1?'done':'act')+'"><span class="ct">'+l.t+'</span><span>'+esc(l.s)+'</span></div>').join('')+'<div class="cl act"><span class="ct">···</span><span class="cursor"></span></div></div><div style="display:flex;gap:9px"><button class="btn sm danger" data-action="rca-cancel">'+icon('x',13)+'Прервать</button><span class="mut" style="align-self:center">Локальный инференс · данные в периметре</span></div>';
+  }else if(res){
+   const hyps=res.hyps.slice().sort((a,b)=>b.conf-a.conf);
+   body='<details '+(ui.rcaOpen.has(inc.id+':log')?'open':'')+' data-jkey="'+inc.id+':log"><summary style="cursor:pointer;font-size:11.5px;font-weight:800;color:var(--graphite)">Протокол анализа ('+res.log.length+' шагов, '+res.time+')</summary><div class="console" style="margin-top:8px">'+res.log.map(l=>'<div class="cl done"><span class="ct">'+l.t+'</span><span>'+esc(l.s)+'</span></div>').join('')+'</div></details>'
+   +'<div style="margin:10px 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip info">Гипотез ранжировано: '+hyps.length+'</span><span class="chip ok">подтверждено экспертом: '+hyps.filter(h=>h.status==='ok').length+'</span><span class="mut">ручной RCA: '+inc.manual+' → модель: '+res.time+'</span></div>'
+   +hyps.map((h,i)=>{const key=inc.id+':'+h.id;return '<div class="hyp '+(h.status==='ok'?'ok':h.status==='off'?'off':'')+'"><div class="hh"><span class="rank">#'+(i+1)+'</span><span class="hc">'+esc(h.cause)+'</span><span class="chip mut">'+h.tag+'</span>'+(h.status==='ok'?'<span class="chip bad">подтверждена</span>':h.status==='off'?'<span class="chip mut">отклонена</span>':'')+'<span class="conf num" style="color:'+(h.status==='ok'?'var(--red)':h.status==='off'?'var(--grey)':'var(--black)')+'">'+h.conf+'%</span></div>'
+   +'<div class="confbar"><i style="width:'+h.conf+'%"></i></div>'
+   +'<div class="ev">'+h.ev.map(e=>'<span class="e">'+esc(e)+'</span>').join('')+'</div>'
+   +'<details class="why" '+(ui.rcaOpen.has(key+':why')?'open':'')+' data-jkey="'+key+':why"><summary>Цепочка «5 почему» · '+h.why.length+' шагов</summary><div class="why-chain">'+h.why.map((w,j)=>'<div class="w"><span class="wn">ПОЧЕМУ '+(j+1)+'</span><span>'+esc(w)+'</span></div>').join('')+'</div></details>'
+   +'<div class="checks">'+h.checks.map(c=>'<div class="ck">'+esc(c)+'</div>').join('')+'</div>'
+   +'<div class="act-line"><b>Действие:</b> '+esc(h.action)+'</div>'
+   +'<div class="hbtns">'+(h.status!=='ok'?'<button class="btn sm" data-action="rca-accept" data-inc="'+inc.id+'" data-h="'+h.id+'">'+icon('check',13)+'Подтвердить</button>':'')+(h.status!=='off'?'<button class="btn sm danger" data-action="rca-reject" data-inc="'+inc.id+'" data-h="'+h.id+'">'+icon('x',13)+'Отклонить</button>':'')+(h.status!=='new'?'<button class="btn sm ghost" data-action="rca-reset-h" data-inc="'+inc.id+'" data-h="'+h.id+'">'+icon('undo',13)+'Вернуть</button>':'')+'</div></div>'}).join('')
+   +'<div style="display:flex;gap:9px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-action="rca-export" data-inc="'+inc.id+'">'+icon('dl',13)+'Заключение .HTML</button><button class="btn sm ghost" data-action="rca-rerun" data-inc="'+inc.id+'">'+icon('play',13)+'Перезапустить анализ</button></div>';
+  }else{
+   body='<div style="display:flex;gap:11px;align-items:center;flex-wrap:wrap"><button class="btn pri" data-action="rca-run" data-inc="'+inc.id+'" '+(g.ok?'':'disabled')+'>'+icon('play',14)+'Запустить локальный анализ</button>'
+   +(g.ok?'<span class="mut">Модель: Qwen-7B (on-prem, симуляция) · записей: '+inc.records+'</span>':'<span class="chip warn">Данных '+g.dq+'% &lt; порога '+state.controls.dq+'% — сначала нормализация НСИ / датчики</span>')+'</div>';
+  }
+  return '<div class="card inc rv"><div class="inc-head"><div class="ih"><h4>'+esc(inc.title)+'</h4><div class="im">'+inc.when+' · '+u.name+' · журнал: '+inc.records+' записей</div></div><span class="chip '+(g.ok?'ok':'warn')+'">Качество данных '+g.dq+'%</span><span class="chip info">Локальный контур</span></div>'
+  +'<div class="sym">'+inc.symptoms.map(s=>'<span class="s"><span class="st">'+s[0]+'</span>'+esc(s[1])+'</span>').join('')+'</div>'+body+'</div>';
+ }).join('');
+ const fb=state.journal.filter(j=>j.kind==='rca');
+ const fbH=fb.length?'<div class="card rv"><div class="kick">Human-in-the-loop</div><h3 class="ct">'+icon('eye')+'Экспертные решения по гипотезам</h3>'+fb.slice().reverse().map(j=>'<div class="ro"><span>'+j.t+'</span><b>'+esc(j.text)+'</b></div>').join('')+'</div>':'';
+ $('#p-rca').innerHTML='<div class="kick">Концепт для СГК · протокол п.1</div><h2 class="pt">RCA: автоматизированная интуиция</h2><p class="psub">Быстрый анализ поломок на своих данных без масштабного внедрения. Демонстрация логики на трёх обезличенных инцидентах ТЭЦ — с доказательствами, допуском по качеству данных и подтверждением экспертом.</p>'
+ +intro+cards+fbH;
+}
+/* ================= RENDER: READY ================= */
+function renderReady(){
+ const u=state.units.find(x=>x.id===ui.readyUnit)||state.units[0];
+ const r=readyOf(u);const th=threshold();const ok=r.score>=th&&!r.blockers.length;
+ const heat=clamp(Math.round(60+(18-state.controls.amb)*1.05),40,160);
+ const sel='<div class="toolbar"><label class="fl" style="flex-direction:row;align-items:center;gap:9px">Узел <select data-role="ready-unit-select" style="min-width:260px">'+state.units.map(x=>'<option value="'+x.id+'" '+(x.id===u.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select></label><div class="sp"></div><span class="chip '+(ok?'ok':'bad')+'">'+(ok?'ГОТОВ К ПУСКУ':'НЕ ГОТОВ К ПУСКУ')+'</span><span class="chip mut">Порог '+th+'% · '+({winter:'ОЗП штатный',peak:'пик ОЗП',summer:'летняя кампания',custom:'свой сценарий'}[state.controls.scenario])+'</span></div>';
+ const left='<div class="card rv" style="text-align:center"><div class="kick" style="justify-content:center">Скоринг готовности · математическая модель</div>'
+ +gauge(r.score,'взвешенный скоринг',ok?'#000000':'#C12828')
+ +'<p style="font-size:12px;color:var(--graphite);margin:10px 0">'+(ok?'Все критические пункты закрыты, скоринг выше порога. Можно формировать акт.':'Пуск запрещён: закрыты не все критические пункты или скоринг ниже порога.')+'</p>'
+ +'<div class="ro"><span>Наружная температура</span><b class="num">'+(state.controls.amb<0?'−':'+')+Math.abs(state.controls.amb)+'°C</b></div><div class="ro"><span>Теплопотребление</span><b class="num">'+heat+'% нормы</b></div><div class="ro"><span>HI узла</span><b class="num">'+Math.round((D[u.id]?D[u.id].hi:0)*100)+'%</b></div>'
+ +'<button class="btn '+(ok?'pri':'')+'" style="width:100%;justify-content:center;margin-top:12px" data-action="act-download" data-unit="'+u.id+'" '+(ok?'':'disabled')+'>'+icon('file',14)+'Сформировать акт готовности</button>'
+ +(ok?'':'<p class="mut" style="margin-top:7px">Кнопка откроется при скоринге ≥ '+th+'% и закрытии критических пунктов.</p>')+'</div>';
+ const blocks='<div class="card rv"><div class="kick k">6 блоков модели</div><h3 class="ct">'+icon('shield')+'Вклад блоков в скоринг</h3>'
+ +Object.keys(READY_BLOCKS).map(k=>{const b=READY_BLOCKS[k];return barRow(b.n,Math.round(r.blocks[k]*100),{pat:b.pat,gap:true})}).join('')
+ +'<p class="mut">Веса: мех. 24% · тепломеханика 18% · АСУ/ПАЗ 20% · электрика 8% · персонал 16% · документация 14%. Красная штриховка — недобор баллов. Итог корректируется на HI узла. Критические пункты (★) блокируют пуск независимо от скоринга.</p></div>';
+ const checklist='<div class="card rv"><div class="kick">Предпусковой чек-лист</div><h3 class="ct">'+icon('check')+'Пункты готовности · '+u.name+'</h3>'
+ +Object.keys(READY_BLOCKS).map(k=>{const b=READY_BLOCKS[k];const its=r.items.filter(x=>x.b===k);return '<div class="rblock"><div class="rbh"><svg class="swatch" aria-hidden="true"><rect width="12" height="12" fill="url(#'+b.pat+')"/></svg>'+b.n+'<span class="rw">вес '+Math.round(b.w*100)+'% · '+its.filter(x=>x.checked).length+'/'+its.length+'</span></div>'
+ +its.map(it=>'<div class="ritem '+(it.checked?'done':'')+'"><label class="sw"><input type="checkbox" data-role="ready-toggle" data-unit="'+u.id+'" data-item="'+it.idx+'" '+(it.checked?'checked':'')+' aria-label="'+esc(it.t)+'"><span class="tr"></span></label><span class="rt">'+esc(it.t)+'</span>'+(it.crit?'<span class="crit">★ КРИТ</span>':'')+'</div>').join('')+'</div>'}).join('')+'</div>';
+ const blockers='<div class="card rv"><div class="kick">Что мешает пуску</div><h3 class="ct">'+icon('alert')+'Блокеры и дефициты</h3>'
+ +(r.blockers.length?r.blockers.map(b=>'<div class="blocker">'+icon('alert',14)+'<span><b>Критический пункт не закрыт:</b> '+esc(b.t)+'</span></div>').join(''):'<div class="blocker okb">'+icon('check',14)+'<span>Все критические пункты закрыты.</span></div>')
+ +Object.keys(READY_BLOCKS).filter(k=>r.blocks[k]<1).map(k=>'<div class="ro"><span>'+READY_BLOCKS[k].n+'</span><b style="color:var(--red)" class="num">недобор '+Math.round((1-r.blocks[k])*READY_BLOCKS[k].w*100)+' п.п.</b></div>').join('')
+ +'<p class="mut" style="margin-top:8px">Связь с МТО: дефицит ЗИП по узлу — '+D._mto.filter(p=>p.unit===u.id&&p.stock==='Дефицит').length+' поз. (см. ТОиР·МТО).</p></div>';
+ const fleet='<div class="card rv"><div class="kick k">Сравнение по станции</div><h3 class="ct">'+icon('gauge')+'Готовность узлов · порог '+th+'%</h3>'
+ +state.units.map(x=>{const rr=readyOf(x);return barRow(x.name,rr.score,{red:true,th:th,action:'ready-pick',unit:x.id})}).join('')+'</div>';
+ $('#p-ready').innerHTML='<div class="kick">Дашборд готовности к перезапуску · протокол п.2</div><h2 class="pt">Готовность к пуску после ремонта и к ОЗП</h2><p class="psub">Простые дашборды на математических моделях — как обсуждалось на встрече: взвешенный скоринг шести блоков, критические блокеры и акт готовности. Переключайте пункты — скоринг пересчитывается мгновенно.</p>'
+ +sel+'<div class="readygrid"><div>'+left+'<div style="height:14px"></div>'+blockers+'</div><div>'+blocks+'<div style="height:14px"></div>'+checklist+'<div style="height:14px"></div>'+fleet+'</div></div>';
+}
+/* ================= RENDER: TOIR / MTO ================= */
+function pprFiltered(){
+ let rows=state.ppr.filter(r=>{
+  const u=state.units.find(x=>x.id===r.unit);
+  const q=ui.pprQ.toLowerCase();
+  return (ui.pprUnit==='all'||r.unit===ui.pprUnit)&&(ui.pprStatus==='all'||r.status===ui.pprStatus)&&(!q||(u.name+' '+r.type+' '+r.id).toLowerCase().includes(q));
+ });
+ if(ui.pprSort==='date')rows.sort((a,b)=>pDate(a.date)-pDate(b.date));
+ else if(ui.pprSort==='down')rows.sort((a,b)=>b.down-a.down);
+ else if(ui.pprSort==='unit')rows.sort((a,b)=>a.unit.localeCompare(b.unit));
+ return rows;
+}
+function pprSync(r){
+ const d=D[r.unit];const plan=slippedPlan(r);
+ if(r.status==='Просрочен'||plan<TODAY)return['bad','Просрочен'];
+ if(d.riskT!=null&&days(TODAY,plan)>d.riskT)return['bad','Риск раньше ППР'];
+ if(d.rul!=null&&days(TODAY,plan)>d.rul)return['warn','Позже RUL'];
+ return['ok','Согласовано'];
+}
+function renderToir(){
+ const rows=pprFiltered();
+ const u=state.units.find(x=>x.id===ui.activeUnit)||state.units[0];const d=D[u.id];const m=getM(u.id);
+ const aType=ui.aType[u.id]||'ТР';
+ const views=['Все','Просроченные','Дефицит ЗИП','Декабрь'].map((n,i)=>'<button class="fchip" data-action="view-apply" data-v="'+i+'">'+n+'</button>').join('')
+ +state.views.map((v,i)=>'<button class="fchip" data-action="view-custom" data-v="'+i+'">'+esc(v.name)+' <span class="x" data-action="view-del" data-v="'+i+'">×</span></button>').join('');
+ const ppr='<div class="card mb rv"><div class="kick">График ТОиР · план ППР и сверка с прогнозом</div><h3 class="ct">'+icon('wrench')+'Планово-предупредительные ремонты</h3>'
+ +'<div class="toolbar"><div class="inp-search">'+icon('search',14)+'<input type="text" placeholder="Поиск по ППР…" value="'+esc(ui.pprQ)+'" data-role="ppr-q" aria-label="Поиск по ППР"></div>'
+ +'<select data-role="ppr-unit" aria-label="Фильтр по узлу"><option value="all">Все узлы</option>'+state.units.map(x=>'<option value="'+x.id+'" '+(ui.pprUnit===x.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select>'
+ +'<select data-role="ppr-status" aria-label="Фильтр по статусу"><option value="all">Все статусы</option>'+['Запланирован','Подтверждён','Просрочен'].map(s=>'<option '+(ui.pprStatus===s?'selected':'')+'>'+s+'</option>').join('')+'</select>'
+ +'<select data-role="ppr-sort" aria-label="Сортировка ППР"><option value="manual" '+(ui.pprSort==='manual'?'selected':'')+'>Порядок: вручную (drag)</option><option value="date" '+(ui.pprSort==='date'?'selected':'')+'>По дате</option><option value="down" '+(ui.pprSort==='down'?'selected':'')+'>По простою</option><option value="unit" '+(ui.pprSort==='unit'?'selected':'')+'>По узлу</option></select>'
+ +'<div class="sp"></div><button class="btn sm" data-action="view-save-toggle">'+icon('save',13)+'Сохранить вид</button><button class="btn pri sm" data-action="ppr-add">'+icon('plus',13)+'Позиция ППР</button></div>'
+ +(ui.viewForm?'<div class="toolbar" style="background:var(--lg2);border-radius:8px;padding:9px"><input type="text" id="viewName" placeholder="Название вида (текущие фильтры)…" style="flex:1" aria-label="Название вида"><button class="btn sm" data-action="view-save-ok">Сохранить</button><button class="btn sm ghost" data-action="view-save-toggle">Отмена</button></div>':'')
+ +'<div class="toolbar" style="margin-bottom:10px">'+views+'</div>'
+ +'<div class="tscroll"><table class="tb"><thead><tr><th></th><th>Узел</th><th>Вид</th><th>Плановая дата</th><th>Простой, ч</th><th>Статус</th><th>ЗИП</th><th>Сверка с прогнозом</th><th></th></tr></thead><tbody>'
+ +rows.map(r=>{const x=state.units.find(y=>y.id===r.unit);const sy=pprSync(r);const drag=ui.pprSort==='manual';
+  return '<tr data-row="'+r.id+'"><td><span class="drag-h '+(drag?'':'off')+'" '+(drag?'draggable="true"':'')+' data-drag="'+r.id+'" title="'+(drag?'Перетащите для изменения порядка':'Доступно при сортировке «вручную»')+'">'+icon('grip',14)+'</span></td><td><b>'+x.name+'</b></td><td><span class="chip mut">'+r.type+'</span></td><td class="num">'+fdf(pDate(r.date))+(!state.controls.ppr&&r.status==='Запланирован'?' <span class="mut">+5д</span>':'')+'</td><td class="num">'+r.down+'</td>'
+  +'<td><select data-role="ppr-row-status" data-id="'+r.id+'" aria-label="Статус ППР">'+['Запланирован','Подтверждён','Просрочен'].map(s=>'<option '+(r.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td>'
+  +'<td><select data-role="ppr-row-zip" data-id="'+r.id+'" aria-label="Обеспеченность ЗИП">'+['В наличии','В пути','Дефицит'].map(s=>'<option '+(r.zip===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td>'
+  +'<td><span class="chip '+sy[0]+'">'+sy[1]+'</span></td>'
+  +'<td style="white-space:nowrap"><button class="btn ic sm ghost" data-action="ppr-edit" data-id="'+r.id+'" title="Редактировать">'+icon('gear',13)+'</button> <button class="btn ic sm ghost danger" data-action="ppr-del" data-id="'+r.id+'" title="Удалить">'+icon('trash',13)+'</button></td></tr>'}).join('')
+ +(rows.length?'':'<tr><td colspan="9" class="mut" style="text-align:center;padding:18px">Нет позиций по текущему фильтру.</td></tr>')
+ +'</tbody></table></div><p class="mut" style="margin-top:8px">Сверка: план сравнивается с датой достижения риска 10% и RUL узла. При выключенной дисциплине ППР плановые позиции сдвигаются на +5 дней — видно на кривых прогноза и в дедлайнах МТО.</p></div>';
+ const rf=clamp(RF[aType]*RESTORE_MUL[state.controls.restore],0,.98);
+ const contours='<div class="g2e mb"><div class="contour ca rv"><div class="kick">Контур А · ремонты с остановкой</div><h3 class="ct">'+icon('wrench')+'Восстановление ресурса</h3>'
+ +'<p class="mut" style="margin-bottom:9px">Узел: <b style="color:var(--black)">'+u.name+'</b> · Restoration Factor учитывает тип ремонта и оставляет пропорциональный остаточный риск.</p>'
+ +(m.A?'<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><span class="chip ok">Применён '+m.A.type+' · RF '+clamp(RF[m.A.type]*RESTORE_MUL[state.controls.restore],0,.98).toFixed(2)+' · '+m.A.at+'</span><button class="btn sm danger" data-action="contour-a-remove" data-unit="'+u.id+'">'+icon('undo',13)+'Откатить</button></div>'
+ :'<div style="display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap"><label class="fl">Вид ремонта<select data-role="contour-a-type" data-unit="'+u.id+'">'+Object.keys(RF).map(t=>'<option '+(aType===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label><button class="btn pri sm" data-action="contour-a-apply" data-unit="'+u.id+'">'+icon('check',13)+'Применить в модели</button></div>'
+ +'<div class="ro" style="margin-top:9px"><span>RF-effective</span><b class="num">'+rf.toFixed(2)+'</b></div><div class="ro"><span>Простой / оценка</span><b class="num">'+RF_DOWN[aType]+' ч · '+rub(RF_COST[aType])+'</b></div>')
+ +'<div class="ro"><span>Риск без мер → с мерами</span><b class="num">'+Math.round(d.riskBase*100)+'% → '+Math.round(d.risk*100)+'%</b></div></div>'
+ +'<div class="contour cb rv"><div class="kick k">Контур Б · продление ресурса БЕЗ остановки</div><h3 class="ct">'+icon('zap')+'Меры на ходу · снижают λᵢⱼ</h3>'
+ +u.measures.map(ms=>{const on=m.B.includes(ms.id);return '<div class="measure"><label class="sw"><input type="checkbox" data-role="measure-b" data-unit="'+u.id+'" data-mid="'+ms.id+'" '+(on?'checked':'')+' aria-label="'+esc(ms.name)+'"><span class="tr"></span></label><div class="mn"><b>'+ms.name+'</b><span>'+ms.note+'</span></div><span class="eff num">λ −'+Math.round(ms.eff*100)+'%</span></div>'}).join('')
+ +'<div class="ro" style="margin-top:8px"><span>λ эфф.</span><b class="num">'+d.lamBase.toFixed(4)+' → '+d.lam.toFixed(4)+' /сут</b></div><p class="mut">Выбор узла — в списке «Цифровой паспорт» или в «Прогноз». Меры мгновенно отражаются на кривых и в МТО.</p></div></div>';
+ const mto=D._mto;const bulkN=ui.bulk.length;
+ const allChecked=bulkN>0&&mto.every(p=>ui.bulk.includes(p.sku));
+ const mtoH='<div class="card rv"><div class="kick">МТО · ведомость потребности в ЗИП</div><h3 class="ct">'+icon('box')+'Дедлайн = дата потребности − срок поставки</h3>'
+ +(bulkN?'<div class="bulkbar"><b>Выбрано: '+bulkN+'</b><button class="btn pri sm" data-action="mto-bulk-order">'+icon('zap',13)+'Заказать выбранные → «В пути»</button><button class="btn sm ghost" data-action="mto-bulk-clear">Снять выбор</button><span class="mut">Оптимистичное обновление — статусы меняются сразу</span></div>':'')
+ +'<div class="toolbar"><span class="mut">Бюджет (без НДС): <b class="num" style="color:var(--black)">'+rub(mto.reduce((a,p)=>a+p.qty*p.price,0))+'</b> · дефицит: <b class="num" style="color:var(--red)">'+rub(D._deficit)+'</b></span><div class="sp"></div><button class="btn sm" data-action="mto-export">'+icon('dl',13)+'Ведомость .CSV</button></div>'
+ +'<div class="tscroll"><table class="tb"><thead><tr><th><input type="checkbox" class="cb" data-role="mto-check-all" '+(allChecked?'checked':'')+' aria-label="Выбрать все позиции"></th><th>Артикул / наименование</th><th>Узел</th><th>Кол-во</th><th>Склад</th><th>Поставка, дн</th><th>Потребность</th><th>Дедлайн заказа</th><th>Срочность</th><th>Бюджет</th></tr></thead><tbody>'
+ +mto.map(p=>{const uc=p.urg==='Просрочено'?'bad':p.urg==='Критично'?'warn':'ok';
+  return '<tr><td><input type="checkbox" class="cb" data-role="mto-check" data-sku="'+p.sku+'" '+(ui.bulk.includes(p.sku)?'checked':'')+' aria-label="Выбрать '+esc(p.name)+'"></td><td><b class="num" style="font-size:11px">'+p.sku+'</b><div>'+esc(p.name)+'</div>'+(p.linked?'<span class="chip warn" style="margin-top:3px">под применённые меры</span>':'')+'</td><td>'+p.uname+'</td><td class="num">'+p.qty+'</td>'
+  +'<td><select data-role="mto-stock" data-sku="'+p.sku+'" aria-label="Статус склада">'+['В наличии','В пути','Дефицит'].map(s=>'<option '+(p.stock===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td>'
+  +'<td class="num">'+p.lead+'</td><td class="num">'+(p.now?'сейчас':fd(p.need))+'</td><td class="num" style="color:'+(p.dd<0?'var(--red)':'var(--black)')+'">'+fdf(p.deadline)+'</td><td><span class="chip '+uc+'">'+p.urg+(p.dd<0?' · '+(-p.dd)+'д':'')+'</span></td><td class="num">'+rub(p.qty*p.price)+'</td></tr>'}).join('')
+ +'</tbody></table></div><p class="mut" style="margin-top:8px">Цены, сроки и артикулы — демонстрационные допущения. В пилоте источник — каталог МТО СГК после нормализации НСИ. Если план ППР просрочен, потребность считается «сейчас».</p></div>';
+ $('#p-toir').innerHTML='<div class="kick">Диагностика ТОиР — силами СГК · ABIROY точечно</div><h2 class="pt">ТОиР: план, контуры реагирования, МТО</h2><p class="psub">Живой график ППР со сверкой с прогнозом отказов, два контура реагирования (с остановкой и на ходу) и ведомость ЗИП с дедлайнами закупок. Полный цикл: прогноз → решение → обеспечение.</p>'
+ +ppr+'<div class="toolbar"><span class="mut">Контуры реагирования для узла:</span><select data-role="contour-unit" style="min-width:240px" aria-label="Узел контуров">'+state.units.map(x=>'<option value="'+x.id+'" '+(x.id===u.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select></div>'
+ +contours+mtoH;
+}
+/* ================= PAPER (брендбук: отчёт) ================= */
+const PAPER_CSS=`
+@page{size:A4;margin:25mm 20mm}
+.pp-sheet{background:#fff;color:#000;font-family:'Nunito Sans','Segoe UI',system-ui,sans-serif;font-size:11pt;line-height:1.0;max-width:860px;margin:0 auto;padding:25mm 20mm;border:1px solid #CCCCCC;text-align:left}
+.pp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.pp-top .pp-kind{font-size:9pt;font-weight:700;letter-spacing:.08em;color:#5A5A5A;text-transform:uppercase}
+.pp-body h1{font-size:17pt;font-weight:800;margin:0 0 6px;color:#000;line-height:1.1}
+.pp-body h2{font-size:11.5pt;font-weight:800;margin:18px 0 8px;color:#000;border-bottom:2px solid #C12828;padding-bottom:4px}
+.pp-meta{font-size:10pt;color:#5A5A5A;margin-bottom:12px}
+.pp-meta b{color:#000}
+.pp-kpis{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.pp-kpi{flex:1;min-width:140px;border:1px solid #CCCCCC;border-left:3px solid #C12828;padding:8px 12px}
+.pp-kpi .l{font-size:8pt;text-transform:uppercase;letter-spacing:.08em;color:#5A5A5A;font-weight:700}
+.pp-kpi .v{font-size:16pt;font-weight:800}
+.pp-kpi .s{font-size:8.5pt;color:#5A5A5A}
+.pp-t{width:100%;border-collapse:collapse;font-size:9.5pt;margin:6px 0}
+.pp-t th{background:#E6E6E6;text-align:left;padding:6px 9px;border:1px solid #CCCCCC;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#5A5A5A;font-weight:800}
+.pp-t td{padding:6px 9px;border:1px solid #CCCCCC;vertical-align:top}
+.pp-note{font-size:9pt;color:#5A5A5A;background:#E6E6E6;border-left:3px solid #5A5A5A;padding:8px 11px;margin:10px 0}
+.pp-sign{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px}
+.pp-sign .s{flex:1;min-width:220px;border-top:1px solid #000;padding-top:6px;font-size:9.5pt}
+.pp-road{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.pp-road .r{flex:1;min-width:150px;padding:8px 12px;border-left:3px solid #C12828;background:#E6E6E6}
+.pp-road .r b{display:block;font-size:9.5pt;color:#C12828}
+.pp-road .r span{font-size:8.5pt;color:#5A5A5A}
+.pp-foot{margin-top:20px;padding-top:10px;border-top:1px solid #CCCCCC;font-size:8pt;color:#5A5A5A}
+.pp-foot b{color:#000}
+@media print{.pp-sheet{border:none;padding:0;max-width:none}}
+`;
+function paperInner(){
+ const s=D._station,H=state.controls.horizon,th=threshold();
+ const top=[...state.units].sort((a,b)=>D[b.id].risk-D[a.id].risk).slice(0,4);
+ const rcaDone=Object.entries(state.rca.results);
+ const accepted=rcaDone.reduce((a,[id,r])=>a+r.hyps.filter(h=>h.status==='ok').length,0);
+ const mto=D._mto.filter(p=>p.stock==='Дефицит');
+ return '<div class="pp-top"><div class="pp-kind">Отчёт · концепт решения<br>Исх.: демо-концепт · '+fdf(TODAY)+'</div>'+LOGO_HTML+'</div>'
+ +'<div class="pp-body"><div class="pp-meta">Начальнику управления развития ИТ СГК<br><b>Колесникову Андрею Юрьевичу</b></div>'
+ +'<h1>Концепт «Цифровой паспорт» и предиктивная аналитика для СГК</h1>'
+ +'<div class="pp-meta">Основание: протокол встречи PR-SGK-261015 от 15.10.2026 (Москва). Демонстрационный контур: Красноярская ТЭЦ-1, 8 узлов, обезличенные данные.</div>'
+ +'<div class="pp-kpis"><div class="pp-kpi"><div class="l">Крит. риск · '+H+' дн</div><div class="v">'+Math.round(s.maxRisk*100)+'%</div><div class="s">'+s.maxUnit.name+'</div></div><div class="pp-kpi"><div class="l">Готовность к ОЗП</div><div class="v">'+s.ready+'%</div><div class="s">порог '+th+'%</div></div><div class="pp-kpi"><div class="l">Алармы</div><div class="v">'+s.alarms.length+'</div><div class="s">'+s.alarms.filter(a=>a.sev==='bad').length+' критических</div></div><div class="pp-kpi"><div class="l">Дефицит ЗИП</div><div class="v">'+(D._deficit/1e6).toFixed(2)+' млн ₽</div><div class="s">'+mto.length+' позиций</div></div></div>'
+ +'<h2>1 · Что демонстрируем (без ИИ — работает сейчас)</h2>'
+ +'<table class="pp-t"><tr><th>Узел</th><th>HI</th><th>RUL, дн</th><th>Риск '+H+'д</th><th>Решение / меры</th></tr>'
+ +top.map(u=>{const d=D[u.id];const m=getM(u.id);const sol=m.A?'Ремонт '+m.A.type+' (контур А)':m.B.length?'Меры на ходу: '+m.B.length:'Наблюдение / ППР';return '<tr><td><b>'+u.name+'</b><br><span style="color:#5A5A5A">'+u.model+'</span></td><td>'+Math.round(d.hi*100)+'%</td><td>'+(d.rul==null?'&gt;'+H:d.rul===0?'порог пройден':d.rul+(d.rulLo!=null?' ['+d.rulLo+'–'+d.rulHi+']':''))+'</td><td>'+Math.round(d.risk*100)+'% (базовый '+Math.round(d.riskBase*100)+'%)</td><td>'+sol+'</td></tr>'}).join('')+'</table>'
+ +'<div class="pp-note">Модель: цепи Маркова 5×5 (ISO 13374 aligned, ISO 13381-1), суточный шаг, прозрачные расчёты. Дашборд готовности к перезапуску — взвешенный скоринг 6 блоков с критическими блокерами; аналог математических моделей (Python) из обсуждения.</div>'
+ +'<h2>2 · RCA «автоматизированная интуиция» (пилот локального ИИ)</h2>'
+ +'<table class="pp-t"><tr><th>Инцидент</th><th>Статус анализа</th><th>Топ-гипотеза</th><th>Уверенность</th></tr>'
+ +state.incidents.map(inc=>{const r=state.rca.results[inc.id];if(!r)return '<tr><td>'+esc(inc.title)+'</td><td>не запускался</td><td>—</td><td>—</td></tr>';const h=r.hyps.slice().sort((a,b)=>b.conf-a.conf)[0];return '<tr><td>'+esc(inc.title)+'</td><td>выполнен за '+r.time+' · подтверждено экспертом: '+r.hyps.filter(x=>x.status==='ok').length+'</td><td>'+esc(h.cause)+'</td><td>'+h.conf+'%</td></tr>'}).join('')+'</table>'
+ +'<div class="pp-note">Формат пилота: ограниченный массив (1 узел, ~3 мес истории), локальная модель (например, Qwen) на мощностях СГК — данные не покидают периметр. Допуск по качеству данных; каждую гипотезу подтверждает человек. Полноценное внедрение ИИ — «следующая волна», не ранее 2027, как и планирует СГК. Подтверждённых гипотез в демо: '+accepted+'.</div>'
+ +'<h2>3 · Дефицит ЗИП и дедлайны</h2>'
+ +'<table class="pp-t"><tr><th>Позиция</th><th>Узел</th><th>Дедлайн заказа</th><th>Срочность</th><th>Бюджет</th></tr>'
+ +(mto.length?mto.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+p.uname+'</td><td>'+fdf(p.deadline)+'</td><td>'+p.urg+'</td><td>'+rub(p.qty*p.price)+'</td></tr>').join(''):'<tr><td colspan="5">Дефицита нет.</td></tr>')+'</table>'
+ +'<h2>4 · Дальнейшие шаги (по протоколу)</h2>'
+ +'<table class="pp-t"><tr><th style="width:34px">№</th><th>Шаг</th><th>Ответственные</th><th>Срок</th></tr>'
+ +'<tr><td>1</td><td>Демонстрация концепта «Цифровой паспорт» + предиктив без ИИ (этот документ и демо-стенд)</td><td>ABIROY → СГК</td><td>декабрь 2026</td></tr>'
+ +'<tr><td>2</td><td>Подтверждение интереса → отдельная встреча с детальной презентацией</td><td>СГК</td><td>в рабочем порядке</td></tr>'
+ +'<tr><td>3</td><td>NDA и обмен ограниченным массивом данных</td><td>СГК / ABIROY</td><td>после шага 2</td></tr>'
+ +'<tr><td>4</td><td>Пилот RCA на локальной модели (Qwen, on-prem): 1 узел, ~3 мес истории</td><td>СГК + ABIROY</td><td>Q1 2027</td></tr>'
+ +'<tr><td>5</td><td>Диагностика ТОиР силами внутренней команды СГК; точечная экспертиза ABIROY (НСИ, справочники, методология эффекта)</td><td>СГК / ABIROY</td><td>параллельно</td></tr>'
+ +'<tr><td>6</td><td>Масштабирование ИИ-контура — «следующая волна»</td><td>СГК</td><td>не ранее 2027</td></tr></table>'
+ +'<div class="pp-road"><div class="r"><b>ДЕК 2026</b><span>Демо концепта · защита перед ИТ-блоком</span></div><div class="r"><b>ЯНВ 2027</b><span>NDA · ограниченный массив данных</span></div><div class="r"><b>Q1 2027</b><span>Пилот RCA локально · метрики точности</span></div><div class="r"><b>2027+</b><span>Волна ИИ · масштабирование по решению СГК</span></div></div>'
+ +'<div class="pp-sign"><div class="s"><b>Даниил Ульянов</b><br>Главный менеджер по работе с клиентами<br>RU: +7-916-537-99-24 · D.Ulyanov@abiroy.com · www.abiroy.com</div><div class="s">Согласовано (демо-макет):<br>Гл. механик / ОМТС / Управление развития ИТ СГК</div></div>'
+ +'</div><div class="pp-foot"><b>ABIROY, Россия, г. Иннополис</b> · ООО «АБИРОЙ» · 420500, РТ, Верхнеуслонский р-н, г. Иннополис, ул. Университетская, 7, офис 715 · info@abiroy.com<br>Демонстрационные данные: обезличены, смоделированы по компонентной аналогии; значения ЗИП, цен, сроков и стоимости простоя — допущения, не являются данными СГК. ISO 13374 (aligned) · ISO 13381-1 · ISO 14224 · ISO 20816 · ISO 4406 · v2.0-sgk.</div>';
+}
+function renderReport(){
+ $('#p-report').innerHTML='<div class="kick">Executive summary · шаг 1 протокола</div><h2 class="pt">Отчёт для СГК и дорожная карта</h2><p class="psub">Автономный документ собирается из текущего состояния демо: риски, готовность, RCA, дефициты и дальнейшие шаги по протоколу. Оформлен по шаблону «Отчёт» брендбука ABIROY. Выгрузите HTML для отправки, CSV для аналитики или JSON для переноса стенда.</p>'
+ +'<div class="toolbar rv"><button class="btn pri" data-action="export-html">'+icon('dl',14)+'Отчёт .HTML</button><button class="btn" data-action="export-csv">'+icon('dl',14)+'Сводная .CSV</button><button class="btn" data-action="export-json">'+icon('dl',14)+'Проект .JSON</button><button class="btn" data-action="print-report">'+icon('print',14)+'Печать / PDF</button><div class="sp"></div><button class="btn ghost" data-action="import-json">'+icon('up',14)+'Загрузить проект</button></div>'
+ +'<div class="rv" style="--d:.1s"><div class="pp-sheet">'+paperInner()+'</div></div>';
+}
+/* ================= REFRESH ================= */
+const RENDER={overview:renderOverview,passport:renderPassport,prog:renderProg,rca:renderRCA,ready:renderReady,toir:renderToir,report:renderReport};
+let io=null;
+function observeReveals(){
+ if(io)io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
+ $$('#p-'+ui.tab+' .rv').forEach(el=>io.observe(el));
+}
+function refresh(){
+ recompute();updateHeader();syncRail();
+ RENDER[ui.tab]();
+ observeReveals();
+}
+function setTab(t){
+ if(!RENDER[t])return;
+ ui.tab=t;
+ $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+ refresh();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function journal(text,kind){
+ const n=new Date();
+ state.journal.push({t:fd(TODAY)+' '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),text,kind:kind||'op'});
+ if(state.journal.length>60)state.journal.shift();
+}
+/* ================= TOASTS / UNDO ================= */
+function toast(msg,type,action,ms){
+ const t=document.createElement('div');t.className='toast '+(type||'');
+ t.innerHTML='<div class="tm">'+msg+'</div>'+(action?'<button class="tact">'+esc(action.label)+'</button>':'')+'<span class="tbar" style="animation-duration:'+(ms||4200)+'ms"></span>';
+ $('#toasts').appendChild(t);
+ let done=false;
+ const kill=()=>{if(done)return;done=true;t.classList.add('out');setTimeout(()=>t.remove(),280)};
+ if(action)t.querySelector('.tact').addEventListener('click',()=>{action.fn();kill()});
+ setTimeout(kill,ms||4200);
+ while($('#toasts').children.length>4)$('#toasts').firstChild.remove();
+}
+let undoBuf=null;
+function destructive(msg,restore){
+ undoBuf=restore;
+ toast(msg,'warn',{label:'Отменить',fn:()=>{if(undoBuf){undoBuf();undoBuf=null;refresh();toast('Действие отменено','info')}}},6500);
+}
+/* ================= MODAL ================= */
+let lastFocus=null;
+function openModal(html,wide){
+ lastFocus=document.activeElement;
+ $('#modalCard').className=wide?'wide':'';
+ $('#modalCard').innerHTML='<button class="btn ic sm ghost mclose" data-action="modal-close" aria-label="Закрыть">'+icon('x',14)+'</button>'+html;
+ $('#modal').classList.add('on');document.body.style.overflow='hidden';
+ const f=$('#modalCard').querySelector('select,input,button:not(.mclose)');if(f)f.focus();
+}
+function closeModal(){$('#modal').classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function pprModal(id){
+ const r=id?state.ppr.find(x=>x.id===id):null;
+ openModal('<h3>'+icon('wrench',18)+(r?'Редактировать позицию ППР':'Новая позиция ППР')+'</h3>'
+ +'<div class="fgrid"><label class="fl">Узел<select id="f-unit">'+state.units.map(u=>'<option value="'+u.id+'" '+(r&&r.unit===u.id?'selected':'')+'>'+u.name+'</option>').join('')+'</select></label>'
+ +'<label class="fl">Вид ремонта<select id="f-type">'+Object.keys(RF).map(t=>'<option '+(r&&r.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+ +'<label class="fl">Плановая дата<input type="date" id="f-date" value="'+(r?r.date:iso(addD(TODAY,10)))+'"></label>'
+ +'<label class="fl">Простой, ч<input type="number" id="f-down" min="1" max="2000" value="'+(r?r.down:16)+'"></label>'
+ +'<label class="fl">Статус<select id="f-status">'+['Запланирован','Подтверждён','Просрочен'].map(s=>'<option '+(r&&r.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'
+ +'<label class="fl">ЗИП<select id="f-zip">'+['В наличии','В пути','Дефицит'].map(s=>'<option '+(r&&r.zip===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label></div>'
+ +'<input type="hidden" id="f-id" value="'+(r?r.id:'')+'"><div style="display:flex;gap:9px;justify-content:flex-end"><button class="btn ghost" data-action="modal-close">Отмена</button><button class="btn pri" data-action="ppr-save">'+icon('check',14)+'Сохранить</button></div>');
+}
+function matrixModal(uid2){
+ const u=state.units.find(x=>x.id===uid2);const d=D[uid2];const P=buildP(d.lam);
+ const buckets=['#FFFFFF','#E6E6E6','#CCCCCC','#A5A5A5','#5A5A5A'];
+ openModal('<h3>'+icon('gear',18)+'Суточная матрица переходов · '+u.name+'</h3>'
+ +'<p class="mut" style="margin-bottom:12px">λ эфф. = '+d.lam.toFixed(4)+' /сут (с мерами) · базовая '+d.lamBase.toFixed(4)+' · профиль RF: '+({cons:'консервативный',base:'базовый',opt:'оптимистичный'}[state.controls.restore])+'. S₄ — поглощающее состояние (отказ). Интенсивность ячейки — градация серого; поглощающее состояние выделено красным.</p>'
+ +'<table class="mx"><tr><th>Из \\ В (24 ч)</th>'+['S₀','S₁','S₂','S₃','S₄'].map(s=>'<th>'+s+'</th>').join('')+'</tr>'
+ +P.map((row,i)=>'<tr><th>'+['S₀','S₁','S₂','S₃','S₄'][i]+'</th>'+row.map((p,j)=>{const b=p<=0?0:p<.02?1:p<.1?2:p<.5?3:4;const absorb=i===4&&j===4;return '<td style="background:'+(absorb?'#C12828':buckets[b])+';color:'+(absorb||b===4?'#fff':'#000')+'">'+(p*100).toFixed(2)+'%</td>'}).join('')+'</tr>').join('')+'</table>'
+ +'<p class="mut" style="margin-top:12px">Интенсивности учитывают: возраст узла, нагрузку '+state.controls.load+'%, температуру '+(state.controls.amb<0?'−':'+')+Math.abs(state.controls.amb)+'°C, множитель λ ×'+state.controls.deg.toFixed(2)+' и меры контура Б. Прозрачно и проверяемо вручную — ответ на скепсис к «чёрным ящикам».</p>',true);
+}
+/* ================= RCA ENGINE ================= */
+function rcaRun(id){
+ const inc=state.incidents.find(x=>x.id===id);const g=rcaGate(inc);
+ if(!g.ok){toast('Данных '+g.dq+'% — ниже порога '+state.controls.dq+'%. Сначала нормализация НСИ.','warn');return}
+ const u=state.units.find(x=>x.id===inc.unit);
+ const stages=[
+  'Локальная модель: загрузка весов (Qwen-7B, on-prem) — контур СГК, внешние запросы: 0',
+  'Чтение журналов и телеметрии узла '+u.name+': '+inc.records+' записей',
+  'Контроль качества данных: '+g.dq+'% ≥ порога '+state.controls.dq+'% — допуск OK',
+  'Retrieval: база знаний ТОиР + формуляр узла + режимные карты',
+  'Построение дерева причин («5 почему») по симптомам инцидента',
+  'Контрпроверки гипотез по независимым каналам измерений',
+  'Ранжирование гипотез, формирование плана проверок и действий'];
+ state.rca.run={inc:id,stage:0,total:stages.length,log:[],timers:[]};
+ let acc=350;
+ stages.forEach((s,i)=>{
+  acc+=480+Math.round(Math.random()*420);
+  const tm=setTimeout(()=>{
+   const r=state.rca.run;if(!r||r.inc!==id)return;
+   const sec=String(Math.floor(acc/1000)).padStart(2,'0');
+   r.log.push({t:'00:'+sec,s});r.stage=i+1;
+   if(i===stages.length-1){
+    state.rca.results[id]={ranAt:fdf(TODAY),time:'≈ '+Math.round(acc/60000*10+9)+' мин',log:r.log.slice(),hyps:inc.hyps.map((h,j)=>({...clone(h),id:'h'+j,status:'new'}))};
+    state.rca.run=null;
+    journal('RCA выполнен: '+inc.title.slice(0,48)+'…','rca');
+    toast('Анализ завершён: '+inc.hyps.length+' гипотезы ранжированы. Подтвердите корневую причину.','info');
+   }
+   refresh();
+  },acc);
+  state.rca.run.timers.push(tm);
+ });
+ refresh();
+}
+function rcaCancel(){if(state.rca.run){state.rca.run.timers.forEach(clearTimeout);state.rca.run=null;toast('Анализ прерван','warn');refresh()}}
+function rcaFeedback(incId,hId,mode){
+ const r=state.rca.results[incId];if(!r)return;
+ const h=r.hyps.find(x=>x.id===hId);const inc=state.incidents.find(x=>x.id===incId);
+ if(mode==='ok'){h.status='ok';h.conf=Math.min(97,h.conf+12);journal('Эксперт подтвердил: «'+h.cause.slice(0,52)+'…» ('+h.conf+'%)','rca');toast('Гипотеза подтверждена — уверенность повышена до '+h.conf+'%','')}
+ else if(mode==='off'){h.status='off';h.conf=Math.round(h.conf*.35);journal('Эксперт отклонил: «'+h.cause.slice(0,52)+'…» → '+h.conf+'%','rca');toast('Гипотеза отклонена — вес снижен, ранжирование обновлено','warn')}
+ else{const orig=inc.hyps[+hId.slice(1)];h.status='new';h.conf=orig.conf;journal('Решение по гипотезе возвращено к исходному','rca')}
+ refresh();
+}
+/* ================= EXPORT / IMPORT ================= */
+function exportJSON(){
+ const payload={version:'sgk-demo-2',exportedAt:new Date().toISOString(),controls:state.controls,units:state.units,ppr:state.ppr,mto:state.mto,measures:state.measures,readiness:state.readiness,rcaResults:state.rca.results,journal:state.journal,views:state.views};
+ download('abiroy_sgk_demo_project.json',JSON.stringify(payload,null,1),'application/json');
+ toast('Проект выгружен: полное состояние демо (.JSON)','info');
+}
+function exportCSV(){
+ const H=state.controls.horizon;
+ let csv='\uFEFFУзел;Модель;Класс;Год;HI %;RUL дн (медиана);RUL мин;RUL макс;Риск '+H+'д %;Риск базовый %;Ресурс %;Качество данных %;НСИ %;Меры Б;Ремонт А\n';
+ state.units.forEach(u=>{const d=D[u.id];const m=getM(u.id);
+  csv+=[u.name,u.model,u.cls,u.year,Math.round(d.hi*100),d.rul==null?'>'+H:d.rul===0?'порог пройден':d.rul,d.rulLo==null?'':d.rulLo,d.rulHi==null?'':d.rulHi,Math.round(d.risk*100),Math.round(d.riskBase*100),u.res,Math.round(u.dq*100),Math.round(u.nsi*100),m.B.length,m.A?m.A.type:''].join(';')+'\n'});
+ download('abiroy_sgk_svodnaya.csv',csv,'text/csv;charset=utf-8');
+ toast('Сводная ведомость выгружена (.CSV)','info');
+}
+function exportMTO(){
+ let csv='\uFEFFАртикул;Наименование;Узел;Кол-во;Склад;Поставка дн;Потребность;Дедлайн заказа;Срочность;Бюджет без НДС\n';
+ D._mto.forEach(p=>{csv+=[p.sku,p.name,p.uname,p.qty,p.stock,p.lead,p.now?'сейчас':fd(p.need),fdf(p.deadline),p.urg,p.qty*p.price].join(';')+'\n'});
+ download('abiroy_sgk_mto.csv',csv,'text/csv;charset=utf-8');
+ toast('Ведомость МТО выгружена (.CSV)','info');
+}
+function standaloneDoc(title,inner){
+ return '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{background:#E6E6E6;margin:0;padding:26px 14px}'+PAPER_CSS+'</style></head><body><div class="pp-sheet">'+inner+'</div></body></html>';
+}
+function exportHTML(){
+ download('abiroy_sgk_report.html',standaloneDoc('ABIROY · Отчёт для СГК',paperInner()),'text/html;charset=utf-8');
+ toast('Executive summary выгружен (.HTML) — готов к отправке','info');
+}
+function printReport(){
+ $('#printRoot').innerHTML='<div class="pp-sheet">'+paperInner()+'</div>';
+ setTimeout(()=>window.print(),60);
+}
+function importJSON(file){
+ const rd=new FileReader();
+ rd.onload=()=>{try{
+  const p=JSON.parse(rd.result);
+  if(p.version!=='sgk-demo-2'&&p.version!=='sgk-demo-1')throw new Error('версия');
+  if(!Array.isArray(p.units)||!p.units.length||!Array.isArray(p.ppr)||!Array.isArray(p.mto)||!p.controls)throw new Error('структура');
+  if(p.units.some(u=>!u.id||!Array.isArray(u.dist)||u.dist.length!==5||!Array.isArray(u.sensors)))throw new Error('структура узлов');
+  state.controls=p.controls;state.units=p.units;state.ppr=p.ppr;state.mto=p.mto;state.measures=p.measures||{};state.readiness=p.readiness||{};state.rca={results:p.rcaResults||{},run:null};state.journal=p.journal||[];state.views=p.views||[];
+  ui.bulk=[];journal('Проект загружен из файла');refresh();toast('Проект восстановлен из .JSON','');
+ }catch(e){toast('Не удалось прочитать проект: ожидается файл версии sgk-demo-2 с корректной структурой','bad')}};
+ rd.readAsText(file);
+}
+function actDownload(uid2){
+ const u=state.units.find(x=>x.id===uid2);const r=readyOf(u);const th=threshold();
+ if(r.score<th||r.blockers.length){toast('Акт недоступен: скоринг '+r.score+'% / блокеры: '+r.blockers.length,'warn');return}
+ const inner='<div class="pp-top"><div class="pp-kind">Акт готовности · демо-документ<br>'+fdf(TODAY)+'</div>'+LOGO_HTML+'</div><div class="pp-body">'
+ +'<h1>Акт готовности к пуску · '+u.name+'</h1><div class="pp-meta">'+u.model+' · Красноярская ТЭЦ-1 (демо-контур) · порог '+th+'% ('+(state.controls.scenario==='summer'?'летняя кампания':'ОЗП')+')</div>'
+ +'<div class="pp-kpis"><div class="pp-kpi"><div class="l">Скоринг готовности</div><div class="v">'+r.score+'%</div></div><div class="pp-kpi"><div class="l">Критические пункты</div><div class="v">'+r.items.filter(x=>x.crit&&x.checked).length+'/'+r.items.filter(x=>x.crit).length+'</div></div><div class="pp-kpi"><div class="l">HI узла</div><div class="v">'+Math.round(D[u.id].hi*100)+'%</div></div></div>'
+ +'<h2>Чек-лист</h2><table class="pp-t"><tr><th>Блок</th><th>Пункт</th><th>Статус</th></tr>'
+ +r.items.map(it=>'<tr><td>'+READY_BLOCKS[it.b].n+'</td><td>'+esc(it.t)+(it.crit?' ★':'')+'</td><td>'+(it.checked?'Закрыт':'НЕ ЗАКРЫТ')+'</td></tr>').join('')+'</table>'
+ +'<div class="pp-note">Документ сформирован демонстрационной системой на обезличенных данных и не является распорядительным документом СГК. В пилоте акт подписывается по регламенту станции.</div>'
+ +'<div class="pp-sign"><div class="s">Главный инженер станции</div><div class="s">Начальник управления развития ИТ</div><div class="s">Представитель ABIROY · Ульянов Д.И.</div></div></div>'
+ +'<div class="pp-foot"><b>ABIROY, Россия, г. Иннополис</b> · ООО «АБИРОЙ» · 420500, РТ, г. Иннополис, ул. Университетская, 7, офис 715 · v2.0-sgk · данные демонстрационные</div>';
+ download('akt_gotovnosti_'+u.id+'.html',standaloneDoc('Акт готовности · '+u.name,inner),'text/html;charset=utf-8');
+ journal('Сформирован акт готовности: '+u.name+' ('+r.score+'%)');
+ toast('Акт готовности сформирован и выгружен','');
+ refresh();
+}
+function rcaExport(id){
+ const inc=state.incidents.find(x=>x.id===id);const r=state.rca.results[id];if(!r)return;
+ const u=state.units.find(x=>x.id===inc.unit);
+ const hyps=r.hyps.slice().sort((a,b)=>b.conf-a.conf);
+ const inner='<div class="pp-top"><div class="pp-kind">Заключение RCA · локальный контур · демо<br>'+fdf(TODAY)+'</div>'+LOGO_HTML+'</div><div class="pp-body">'
+ +'<h1>Заключение RCA: '+esc(inc.title)+'</h1><div class="pp-meta">'+inc.when+' · '+u.name+' · записей обработано: '+inc.records+' · время анализа: '+r.time+' (ручной ориентир: '+inc.manual+')</div>'
+ +'<h2>Ранжированные гипотезы</h2><table class="pp-t"><tr><th>#</th><th>Корневая причина</th><th>Уверенность</th><th>Статус эксперта</th></tr>'
+ +hyps.map((h,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(h.cause)+'</b><br><span style="color:#5A5A5A">'+h.ev.map(esc).join(' · ')+'</span></td><td>'+h.conf+'%</td><td>'+({new:'на рассмотрении',ok:'ПОДТВЕРЖДЕНА',off:'отклонена'}[h.status])+'</td></tr>').join('')+'</table>'
+ +'<h2>Цепочка «5 почему» · топ-гипотеза</h2><table class="pp-t">'+hyps[0].why.map((w,i)=>'<tr><td style="width:80px">Почему '+(i+1)+'</td><td>'+esc(w)+'</td></tr>').join('')+'</table>'
+ +'<h2>План проверок и действие</h2><table class="pp-t">'+hyps[0].checks.map(c=>'<tr><td>'+esc(c)+'</td></tr>').join('')+'<tr><td><b>Действие:</b> '+esc(hyps[0].action)+'</td></tr></table>'
+ +'<div class="pp-note">Симуляция на обезличенных данных. В боевом пилоте: локальная модель (Qwen, on-prem) в контуре СГК, данные не покидают периметр; заключение подтверждается экспертом.</div>'
+ +'<div class="pp-sign"><div class="s">Эксперт СГК</div><div class="s">ABIROY · Ульянов Д.И. · D.Ulyanov@abiroy.com</div></div></div><div class="pp-foot"><b>ABIROY, Россия, г. Иннополис</b> · ООО «АБИРОЙ» · v2.0-sgk</div>';
+ download('rca_'+id+'_zakluchenie.html',standaloneDoc('RCA · '+inc.title,inner),'text/html;charset=utf-8');
+ toast('Заключение RCA выгружено (.HTML)','info');
+}
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-action]');
+ if(!e.target.closest('#exMenu')&&!e.target.closest('#exBtn')&&ui.menu){ui.menu=false;$('#exMenu').classList.remove('on')}
+ if(!el)return;
+ const a=el.dataset.action;
+ const unit=el.dataset.unit,id=el.dataset.id;
+ switch(a){
+  case 'tab':setTab(el.dataset.tab);break;
+  case 'goto':
+   if(unit){ui.activeUnit=unit;ui.progUnit=unit;if(el.dataset.tab==='ready')ui.readyUnit=unit}
+   setTab(el.dataset.tab);break;
+  case 'unit-select':ui.activeUnit=unit;ui.progUnit=unit;refresh();break;
+  case 'chip-class':ui.passCls=el.dataset.cls;refresh();break;
+  case 'norm-nsi':{
+   const u=state.units.find(x=>x.id===unit);
+   u.nsiIssues.forEach(i=>i.resolved=true);u.nsi=1;u.dq=Math.min(.97,u.dq+.06);
+   journal('НСИ нормализована: '+u.name+' (качество данных → '+Math.round(u.dq*100)+'%)');
+   toast('Справочники «'+u.name+'» нормализованы: дубли устранены, единицы приведены к СИ, ЗИП привязан к каталогу. Допуск RCA пересчитан.','');
+   refresh();break}
+  case 'open-matrix':matrixModal(unit);break;
+  case 'modal-close':closeModal();break;
+  case 'ppr-add':pprModal(null);break;
+  case 'ppr-edit':pprModal(id);break;
+  case 'ppr-save':{
+   const fid=$('#f-id').value;
+   const date=$('#f-date').value;
+   if(!date){toast('Укажите плановую дату','warn');return}
+   const row={id:fid||'pp'+Date.now(),unit:$('#f-unit').value,type:$('#f-type').value,date,down:clamp(+$('#f-down').value||8,1,2000),status:$('#f-status').value,zip:$('#f-zip').value};
+   if(fid){const i=state.ppr.findIndex(x=>x.id===fid);state.ppr[i]=row;journal('ППР изменён: '+row.type+' · '+row.date)}
+   else{state.ppr.push(row);journal('ППР добавлен: '+row.type+' · '+row.date)}
+   closeModal();refresh();toast(fid?'Позиция ППР обновлена':'Позиция ППР добавлена — сверка с прогнозом пересчитана','');break}
+  case 'ppr-del':{
+   const i=state.ppr.findIndex(x=>x.id===id);const row=state.ppr[i];state.ppr.splice(i,1);
+   journal('ППР удалён: '+row.type+' · '+row.date);refresh();
+   destructive('Позиция ППР удалена ('+row.type+', '+fd(pDate(row.date))+')',()=>{state.ppr.splice(Math.min(i,state.ppr.length),0,row)});break}
+  case 'view-apply':{
+   const v=+el.dataset.v;
+   if(v===0){ui.pprQ='';ui.pprUnit='all';ui.pprStatus='all'}
+   else if(v===1){ui.pprStatus='Просрочен';ui.pprUnit='all';ui.pprQ=''}
+   else if(v===2){ui.pprStatus='all';ui.pprUnit='all';ui.pprQ='';ui.pprSort='manual';state.ppr.sort((x,y)=>(x.zip==='Дефицит'?0:1)-(y.zip==='Дефицит'?0:1))}
+   else{ui.pprStatus='all';ui.pprUnit='all';ui.pprQ='';ui.pprSort='date';state.ppr=state.ppr.filter(r=>pDate(r.date).getMonth()===11&&pDate(r.date).getFullYear()===2026).concat(state.ppr.filter(r=>!(pDate(r.date).getMonth()===11&&pDate(r.date).getFullYear()===2026)))}
+   refresh();break}
+  case 'view-custom':{
+   if(e.target.closest('[data-action="view-del"]'))return;
+   const v=state.views[+el.dataset.v];Object.assign(ui,v.f);refresh();break}
+  case 'view-del':{
+   e.stopPropagation();const i=+el.dataset.v;const name=state.views[i].name;state.views.splice(i,1);refresh();toast('Вид «'+esc(name)+'» удалён','warn');break}
+  case 'view-save-toggle':ui.viewForm=!ui.viewForm;refresh();if(ui.viewForm)setTimeout(()=>{const n=$('#viewName');if(n)n.focus()},50);break;
+  case 'view-save-ok':{
+   const n=$('#viewName');const name=(n&&n.value.trim())||'Мой вид';
+   state.views.push({name,f:{pprQ:ui.pprQ,pprUnit:ui.pprUnit,pprStatus:ui.pprStatus,pprSort:ui.pprSort}});
+   ui.viewForm=false;refresh();toast('Вид «'+esc(name)+'» сохранён','');break}
+  case 'contour-a-apply':{
+   const m=getM(unit);m.A={type:ui.aType[unit]||'ТР',at:fdf(TODAY)};
+   const u=state.units.find(x=>x.id===unit);
+   journal('Контур А: '+m.A.type+' применён к '+u.name);
+   refresh();toast('Ремонт '+m.A.type+' применён в модели: распределение сдвинуто к S₀, остаточный риск сохранён. Кривые обновлены.','');break}
+  case 'contour-a-remove':{
+   const m=getM(unit);const t=m.A?m.A.type:'';m.A=null;journal('Контур А откатан: '+t);refresh();toast('Ремонт откатан — базовый прогноз восстановлен','warn');break}
+  case 'mto-bulk-order':{
+   const n=ui.bulk.length;
+   state.mto.forEach(p=>{if(ui.bulk.includes(p.sku))p.stock='В пути'});
+   ui.bulk=[];journal('МТО: заказано позиций — '+n);refresh();toast('Заказ оформлен: '+n+' поз. переведены «В пути» (оптимистичное обновление)','');break}
+  case 'mto-bulk-clear':ui.bulk=[];refresh();break;
+  case 'mto-export':exportMTO();break;
+  case 'rca-run':rcaRun(el.dataset.inc);break;
+  case 'rca-rerun':{const iid=el.dataset.inc;delete state.rca.results[iid];rcaRun(iid);break}
+  case 'rca-cancel':rcaCancel();break;
+  case 'rca-accept':rcaFeedback(el.dataset.inc,el.dataset.h,'ok');break;
+  case 'rca-reject':rcaFeedback(el.dataset.inc,el.dataset.h,'off');break;
+  case 'rca-reset-h':rcaFeedback(el.dataset.inc,el.dataset.h,'new');break;
+  case 'rca-export':rcaExport(el.dataset.inc);break;
+  case 'ready-pick':ui.readyUnit=unit;refresh();break;
+  case 'act-download':actDownload(unit);break;
+  case 'menu-export':ui.menu=!ui.menu;$('#exMenu').classList.toggle('on',ui.menu);break;
+  case 'export-json':exportJSON();break;
+  case 'export-csv':exportCSV();break;
+  case 'export-html':exportHTML();break;
+  case 'print-report':printReport();break;
+  case 'import-json':$('#fileIn').click();break;
+  case 'rail-reset':{
+   if(state.rca.run)rcaCancel();
+   const keepTab=ui.tab;SEED=makeSeed();state=clone(SEED);
+   ui={...ui,tab:keepTab,activeUnit:'pe580',progUnit:'pe580',readyUnit:'tg6',bulk:[],passQ:'',passCls:'Все',pprQ:'',pprUnit:'all',pprStatus:'all',pprSort:'manual',viewForm:false};
+   refresh();toast('Демо сброшено к исходному состоянию','info');break}
+  case 'rail-random':{
+   const c=state.controls;
+   c.deg=+(0.7+Math.random()*0.9).toFixed(2);c.load=Math.round(80+Math.random()*28);c.amb=-Math.round(10+Math.random()*30);c.horizon=Math.round(10+Math.random()*25);c.scenario='custom';
+   journal('Применён случайный сценарий');refresh();toast('Случайный сценарий: λ×'+c.deg.toFixed(2)+' · нагрузка '+c.load+'% · '+c.amb+'°C · '+c.horizon+' дн','info');break}
+ }
+});
+$('#main').addEventListener('input',e=>{
+ const r=e.target.dataset.role;
+ if(r==='pass-q'){ui.passQ=e.target.value;const pos=e.target.selectionStart;refresh();const n=$('[data-role="pass-q"]');if(n){n.focus();n.setSelectionRange(pos,pos)}}
+ else if(r==='ppr-q'){ui.pprQ=e.target.value;const pos=e.target.selectionStart;refresh();const n=$('[data-role="ppr-q"]');if(n){n.focus();n.setSelectionRange(pos,pos)}}
+});
+$('#main').addEventListener('change',e=>{
+ const t=e.target,r=t.dataset.role;if(!r)return;
+ switch(r){
+  case 'pass-sort':ui.passSort=t.value;refresh();break;
+  case 'prog-unit-select':ui.progUnit=t.value;ui.activeUnit=t.value;refresh();break;
+  case 'ready-unit-select':ui.readyUnit=t.value;refresh();break;
+  case 'contour-unit':ui.activeUnit=t.value;ui.progUnit=t.value;refresh();break;
+  case 'ppr-unit':ui.pprUnit=t.value;refresh();break;
+  case 'ppr-status':ui.pprStatus=t.value;refresh();break;
+  case 'ppr-sort':ui.pprSort=t.value;refresh();break;
+  case 'ppr-row-status':{const row=state.ppr.find(x=>x.id===t.dataset.id);row.status=t.value;journal('ППР статус: '+row.type+' → '+t.value);refresh();toast('Статус ППР обновлён — сверка пересчитана','info');break}
+  case 'ppr-row-zip':{const row=state.ppr.find(x=>x.id===t.dataset.id);row.zip=t.value;refresh();break}
+  case 'contour-a-type':ui.aType[t.dataset.unit]=t.value;refresh();break;
+  case 'measure-b':{
+   const m=getM(t.dataset.unit);const mid=t.dataset.mid;
+   if(t.checked){if(!m.B.includes(mid))m.B.push(mid)}else m.B=m.B.filter(x=>x!==mid);
+   const u=state.units.find(x=>x.id===t.dataset.unit);const ms=u.measures.find(x=>x.id===mid);
+   journal((t.checked?'Мера включена: ':'Мера выключена: ')+ms.name);
+   refresh();toast(t.checked?'Мера «'+ms.name+'» включена — λ снижена, кривые и МТО обновлены':'Мера выключена — базовая интенсивность восстановлена',t.checked?'':'warn');break}
+  case 'ready-toggle':{
+   const uid2=t.dataset.unit,idx=+t.dataset.item;
+   if(!state.readiness[uid2])state.readiness[uid2]={};
+   state.readiness[uid2][idx]=t.checked;
+   const u=state.units.find(x=>x.id===uid2);const rr=readyOf(u);
+   journal('Чек-лист '+(t.checked?'закрыт':'открыт')+': '+READY_ITEMS[idx].t.slice(0,44)+'… ('+u.name+')');
+   refresh();
+   if(rr.score>=threshold()&&!rr.blockers.length)toast('Готовность '+rr.score+'% — пуск разрешён, акт доступен','');
+   break}
+  case 'mto-stock':{const p=state.mto.find(x=>x.sku===t.dataset.sku);p.stock=t.value;journal('МТО '+p.sku+' → '+t.value);refresh();break}
+  case 'mto-check':{
+   const sku=t.dataset.sku;
+   if(t.checked){if(!ui.bulk.includes(sku))ui.bulk.push(sku)}else ui.bulk=ui.bulk.filter(x=>x!==sku);
+   refresh();break}
+  case 'mto-check-all':{
+   ui.bulk=t.checked?D._mto.map(p=>p.sku):[];refresh();break}
+ }
+});
+$('#main').addEventListener('toggle',e=>{
+ const k=e.target.dataset&&e.target.dataset.jkey;if(!k)return;
+ if(k==='journal'){ui.journalOpen=e.target.open;return}
+ if(e.target.open)ui.rcaOpen.add(k);else ui.rcaOpen.delete(k);
+},true);
+let rafPending=false;
+function railRefresh(){if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;refresh()})}
+function bindRange(id,key){
+ const el=$(id);fill(el);
+ el.addEventListener('input',()=>{state.controls[key]=+el.value;state.controls.scenario='custom';$('#r-scenario').value='custom';fill(el);railRefresh()});
+}
+bindRange('#r-horizon','horizon');bindRange('#r-deg','deg');bindRange('#r-load','load');bindRange('#r-amb','amb');bindRange('#r-dq','dq');
+$('#r-ppr').addEventListener('change',e=>{state.controls.ppr=e.target.checked;journal('Дисциплина ППР: '+(e.target.checked?'план в срок':'срывы +5д'));refresh()});
+$('#r-restore').addEventListener('change',e=>{state.controls.restore=e.target.value;refresh()});
+$('#r-scenario').addEventListener('change',e=>{
+ const v=e.target.value;const c=state.controls;
+ const presets={winter:{amb:-24,load:94,deg:1,horizon:14},peak:{amb:-38,load:106,deg:1.3,horizon:21},summer:{amb:22,load:72,deg:.85,horizon:30}};
+ if(presets[v]){Object.assign(c,presets[v]);c.scenario=v;journal('Сценарий: '+e.target.selectedOptions[0].text);refresh();toast('Сценарий «'+e.target.selectedOptions[0].text+'» применён — все параметры обновлены','info')}
+ else{c.scenario='custom';refresh()}
+});
+$('#fileIn').addEventListener('change',e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value=''});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();if(ui.menu){ui.menu=false;$('#exMenu').classList.remove('on')}}
+ if(e.key==='Tab'&&$('#modal').classList.contains('on')){
+  const f=[...$('#modalCard').querySelectorAll('button,select,input,textarea,[tabindex]')].filter(x=>!x.disabled&&x.type!=='hidden');
+  if(!f.length)return;
+  const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
+$('#main').addEventListener('pointermove',e=>{
+ const svg=e.target.closest('svg[data-chart]');const tip=$('#tip');
+ if(!svg){tip.style.display='none';return}
+ const rect=svg.getBoundingClientRect();const H=+svg.dataset.h,maxY=+svg.dataset.max,src=svg.dataset.src;
+ const W=760,L=48,R=14;
+ const vx=(e.clientX-rect.left)/rect.width*W;
+ const t=clamp(Math.round((vx-L)/(W-L-R)*H),0,H);
+ const hx=svg.querySelector('.hx');
+ if(hx){const x=L+(W-L-R)*t/H;hx.setAttribute('x1',x);hx.setAttribute('x2',x)}
+ let base,wm;
+ if(src==='station'){base=D._station.series[t].riskBase;wm=D._station.series[t].risk}
+ else{const d=D[src];if(!d){tip.style.display='none';return}base=d.base[t].risk;wm=d.withM[t].risk}
+ tip.innerHTML='<div class="tt">'+fdf(addD(TODAY,t))+' · t='+t+' дн</div><div class="tr"><span style="color:#C12828">Базовый</span><b>'+(base*100).toFixed(1)+'%</b></div><div class="tr"><span>С мерами</span><b>'+(wm*100).toFixed(1)+'%</b></div>';
+ tip.style.display='block';
+ const tw=tip.offsetWidth,th2=tip.offsetHeight;
+ tip.style.left=clamp(e.clientX+16,8,window.innerWidth-tw-8)+'px';
+ tip.style.top=clamp(e.clientY-th2-12,8,window.innerHeight-th2-8)+'px';
+});
+$('#main').addEventListener('pointerleave',()=>{$('#tip').style.display='none'});
+let dragId=null;
+$('#main').addEventListener('dragstart',e=>{
+ const h=e.target.closest('[data-drag]');if(!h)return;
+ dragId=h.dataset.drag;e.dataTransfer.effectAllowed='move';
+ try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}
+});
+$('#main').addEventListener('dragover',e=>{
+ const row=e.target.closest('tr[data-row]');if(!row||!dragId)return;
+ e.preventDefault();
+ $$('#main tr.drop-hint').forEach(r=>r.classList.remove('drop-hint'));
+ if(row.dataset.row!==dragId)row.classList.add('drop-hint');
+});
+$('#main').addEventListener('drop',e=>{
+ const row=e.target.closest('tr[data-row]');if(!row||!dragId)return;
+ e.preventDefault();
+ const from=state.ppr.findIndex(x=>x.id===dragId),to=state.ppr.findIndex(x=>x.id===row.dataset.row);
+ if(from>-1&&to>-1&&from!==to){const[m]=state.ppr.splice(from,1);state.ppr.splice(to,0,m);journal('Порядок ППР изменён (drag)');refresh()}
+ dragId=null;$$('#main tr.drop-hint').forEach(r=>r.classList.remove('drop-hint'));
+});
+$('#main').addEventListener('dragend',()=>{dragId=null;$$('#main tr.drop-hint').forEach(r=>r.classList.remove('drop-hint'))});
+/* ================= INIT ================= */
+(function init(){
+ const st=document.createElement('style');st.textContent=PAPER_CSS;document.head.appendChild(st);
+ $('#printBtn').innerHTML=icon('print',14);
+ $('#rail-ic-sliders').insertAdjacentHTML('afterbegin',icon('gear',14));
+ $('#rail-ic-ro').insertAdjacentHTML('afterbegin',icon('gauge',14));
+ $('#b-random').insertAdjacentHTML('afterbegin',icon('zap',13));
+ $('#b-reset').insertAdjacentHTML('afterbegin',icon('undo',13));
+ $('#b-export').insertAdjacentHTML('afterbegin',icon('dl',13));
+ $$('#exMenu .mi').forEach(s=>s.outerHTML=icon('dl',15));
+ $$('#nav button').forEach((b,i)=>{const icons=['pulse','id','trend','ai','shield','wrench','file'];b.insertAdjacentHTML('afterbegin',icon(icons[i],15))});
+ const hdr=$('#hdr');
+ const setH=()=>document.documentElement.style.setProperty('--headH',hdr.offsetHeight+'px');
+ setH();window.addEventListener('resize',setH);
+ refresh();
+ setTimeout(()=>toast('Демо-контур СГК загружен: 8 узлов, 3 инцидента RCA, ОЗП 2026/27. Оформление по брендбуку ABIROY v06. Данные обезличены.','info',null,5200),700);
+})();
+</script>
+</body>
+</html>
